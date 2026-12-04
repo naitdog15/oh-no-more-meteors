@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "ohnomoremeteors:veyrite_ingot"
+    }
+  ],
+  "result": {
+    "item": "ohnomoremeteors:veyrite_nugget",
+    "count": 9
+  }
+}

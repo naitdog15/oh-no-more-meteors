@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft:trim_templates",
+    "minecraft:netherite_upgrade_smithing_template",
+    "minecraft:string",
+    "minecraft:leather",
+    "minecraft:brick",
+    "minecraft:nether_brick"
+  ]
+}

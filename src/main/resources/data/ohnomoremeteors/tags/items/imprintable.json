@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    "#forge:ingots",
+    "#forge:nuggets",
+    "#forge:raw_materials",
+    "#forge:gems/diamond",
+    "minecraft:diamond",
+    "minecraft:netherite_ingot",
+    "minecraft:netherite_scrap",
+    "minecraft:stick",
+    "minecraft:book",
+    "ohmymeteors:meteoric_alloy",
+    "minecraft:raw_iron",
+    "minecraft:raw_gold",
+    "minecraft:raw_copper",
+    "ohnomoremeteors:raw_cindrite",
+    "ohnomoremeteors:raw_rimerite",
+    "ohnomoremeteors:raw_veyrite"
+  ]
+}

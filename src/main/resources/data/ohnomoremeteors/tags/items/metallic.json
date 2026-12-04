@@ -1,0 +1,279 @@
+{
+  "replace": false,
+  "values": [
+    "#forge:ingots/iron",
+    "#forge:ingots/gold",
+    "#forge:ingots/copper",
+    "#forge:ingots/netherite",
+    "#forge:ingots/meteoric_alloy",
+    "#forge:ingots/cindrite",
+    "#forge:ingots/rimerite",
+    "#forge:ingots/veyrite",
+    "#forge:nuggets",
+    "#forge:raw_materials",
+    "#forge:storage_blocks/iron",
+    "#forge:storage_blocks/gold",
+    "#forge:storage_blocks/copper",
+    "#forge:storage_blocks/netherite",
+    "#forge:storage_blocks/raw_iron",
+    "#forge:storage_blocks/raw_gold",
+    "#forge:storage_blocks/raw_copper",
+    "ohnomoremeteors:raw_cindrite_block",
+    "ohnomoremeteors:raw_rimerite_block",
+    "ohnomoremeteors:raw_veyrite_block",
+    "minecraft:netherite_scrap",
+    "minecraft:iron_sword",
+    "minecraft:iron_pickaxe",
+    "minecraft:iron_axe",
+    "minecraft:iron_shovel",
+    "minecraft:iron_hoe",
+    "minecraft:golden_sword",
+    "minecraft:golden_pickaxe",
+    "minecraft:golden_axe",
+    "minecraft:golden_shovel",
+    "minecraft:golden_hoe",
+    "minecraft:netherite_sword",
+    "minecraft:netherite_pickaxe",
+    "minecraft:netherite_axe",
+    "minecraft:netherite_shovel",
+    "minecraft:netherite_hoe",
+    "minecraft:iron_helmet",
+    "minecraft:iron_chestplate",
+    "minecraft:iron_leggings",
+    "minecraft:iron_boots",
+    "minecraft:golden_helmet",
+    "minecraft:golden_chestplate",
+    "minecraft:golden_leggings",
+    "minecraft:golden_boots",
+    "minecraft:chainmail_helmet",
+    "minecraft:chainmail_chestplate",
+    "minecraft:chainmail_leggings",
+    "minecraft:chainmail_boots",
+    "minecraft:netherite_helmet",
+    "minecraft:netherite_chestplate",
+    "minecraft:netherite_leggings",
+    "minecraft:netherite_boots",
+    "ohnomoremeteors:meteoric_sword",
+    "ohnomoremeteors:meteoric_pickaxe",
+    "ohnomoremeteors:meteoric_axe",
+    "ohnomoremeteors:meteoric_shovel",
+    "ohnomoremeteors:meteoric_hoe",
+    "ohnomoremeteors:meteoric_helmet",
+    "ohnomoremeteors:meteoric_chestplate",
+    "ohnomoremeteors:meteoric_leggings",
+    "ohnomoremeteors:meteoric_boots",
+    "ohnomoremeteors:rimerite_sword",
+    "ohnomoremeteors:rimerite_pickaxe",
+    "ohnomoremeteors:rimerite_axe",
+    "ohnomoremeteors:rimerite_shovel",
+    "ohnomoremeteors:rimerite_hoe",
+    "ohnomoremeteors:rimerite_helmet",
+    "ohnomoremeteors:rimerite_chestplate",
+    "ohnomoremeteors:rimerite_leggings",
+    "ohnomoremeteors:rimerite_boots",
+    "ohnomoremeteors:cindrite_sword",
+    "ohnomoremeteors:cindrite_pickaxe",
+    "ohnomoremeteors:cindrite_axe",
+    "ohnomoremeteors:cindrite_shovel",
+    "ohnomoremeteors:cindrite_hoe",
+    "ohnomoremeteors:cindrite_helmet",
+    "ohnomoremeteors:cindrite_chestplate",
+    "ohnomoremeteors:cindrite_leggings",
+    "ohnomoremeteors:cindrite_boots",
+    "ohnomoremeteors:veyrite_sword",
+    "ohnomoremeteors:veyrite_pickaxe",
+    "ohnomoremeteors:veyrite_axe",
+    "ohnomoremeteors:veyrite_shovel",
+    "ohnomoremeteors:veyrite_hoe",
+    "ohnomoremeteors:veyrite_helmet",
+    "ohnomoremeteors:veyrite_chestplate",
+    "ohnomoremeteors:veyrite_leggings",
+    "ohnomoremeteors:veyrite_boots",
+    "minecraft:bucket",
+    "minecraft:water_bucket",
+    "minecraft:lava_bucket",
+    "minecraft:milk_bucket",
+    "minecraft:powder_snow_bucket",
+    "minecraft:axolotl_bucket",
+    "minecraft:cod_bucket",
+    "minecraft:salmon_bucket",
+    "minecraft:pufferfish_bucket",
+    "minecraft:tropical_fish_bucket",
+    "minecraft:tadpole_bucket",
+    "minecraft:minecart",
+    "minecraft:chest_minecart",
+    "minecraft:furnace_minecart",
+    "minecraft:hopper_minecart",
+    "minecraft:tnt_minecart",
+    "minecraft:command_block_minecart",
+    "minecraft:anvil",
+    "minecraft:chipped_anvil",
+    "minecraft:damaged_anvil",
+    "minecraft:iron_bars",
+    "minecraft:chain",
+    "minecraft:lantern",
+    "minecraft:soul_lantern",
+    "minecraft:shears",
+    "minecraft:flint_and_steel",
+    "minecraft:compass",
+    "minecraft:recovery_compass",
+    "minecraft:clock",
+    "minecraft:iron_horse_armor",
+    "minecraft:golden_horse_armor",
+    "minecraft:iron_door",
+    "minecraft:iron_trapdoor",
+    "minecraft:cauldron",
+    "minecraft:hopper",
+    "minecraft:rail",
+    "minecraft:powered_rail",
+    "minecraft:detector_rail",
+    "minecraft:activator_rail",
+    "minecraft:heavy_weighted_pressure_plate",
+    "minecraft:light_weighted_pressure_plate",
+    "ohmymeteors:meteoric_alloy",
+    {
+      "id": "#forge:ingots/tin",
+      "required": false
+    },
+    {
+      "id": "#forge:ingots/lead",
+      "required": false
+    },
+    {
+      "id": "#forge:ingots/silver",
+      "required": false
+    },
+    {
+      "id": "#forge:ingots/nickel",
+      "required": false
+    },
+    {
+      "id": "#forge:ingots/bronze",
+      "required": false
+    },
+    {
+      "id": "#forge:ingots/steel",
+      "required": false
+    },
+    {
+      "id": "#forge:ingots/aluminum",
+      "required": false
+    },
+    {
+      "id": "#forge:ingots/zinc",
+      "required": false
+    },
+    {
+      "id": "#forge:ingots/brass",
+      "required": false
+    },
+    {
+      "id": "#forge:ingots/osmium",
+      "required": false
+    },
+    {
+      "id": "#forge:ingots/uranium",
+      "required": false
+    },
+    {
+      "id": "#forge:ingots/platinum",
+      "required": false
+    },
+    {
+      "id": "#forge:ingots/electrum",
+      "required": false
+    },
+    {
+      "id": "#forge:ingots/invar",
+      "required": false
+    },
+    {
+      "id": "#forge:ingots/constantan",
+      "required": false
+    },
+    {
+      "id": "#forge:ingots/cobalt",
+      "required": false
+    },
+    {
+      "id": "#forge:ingots/titanium",
+      "required": false
+    },
+    {
+      "id": "#forge:ingots/tungsten",
+      "required": false
+    },
+    {
+      "id": "#forge:storage_blocks/tin",
+      "required": false
+    },
+    {
+      "id": "#forge:storage_blocks/lead",
+      "required": false
+    },
+    {
+      "id": "#forge:storage_blocks/silver",
+      "required": false
+    },
+    {
+      "id": "#forge:storage_blocks/nickel",
+      "required": false
+    },
+    {
+      "id": "#forge:storage_blocks/bronze",
+      "required": false
+    },
+    {
+      "id": "#forge:storage_blocks/steel",
+      "required": false
+    },
+    {
+      "id": "#forge:storage_blocks/aluminum",
+      "required": false
+    },
+    {
+      "id": "#forge:storage_blocks/zinc",
+      "required": false
+    },
+    {
+      "id": "#forge:storage_blocks/brass",
+      "required": false
+    },
+    {
+      "id": "#forge:storage_blocks/osmium",
+      "required": false
+    },
+    {
+      "id": "#forge:storage_blocks/uranium",
+      "required": false
+    },
+    {
+      "id": "#forge:storage_blocks/platinum",
+      "required": false
+    },
+    {
+      "id": "#forge:storage_blocks/electrum",
+      "required": false
+    },
+    {
+      "id": "#forge:storage_blocks/invar",
+      "required": false
+    },
+    {
+      "id": "#forge:storage_blocks/constantan",
+      "required": false
+    },
+    {
+      "id": "#forge:storage_blocks/cobalt",
+      "required": false
+    },
+    {
+      "id": "#forge:storage_blocks/titanium",
+      "required": false
+    },
+    {
+      "id": "#forge:storage_blocks/tungsten",
+      "required": false
+    }
+  ]
+}

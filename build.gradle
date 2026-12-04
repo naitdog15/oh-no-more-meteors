@@ -212,6 +212,10 @@ tasks.named('jar', Jar).configure {
             'MixinConfigs'            : 'ohnomoremeteors.mixins.json'
         ])
     }
+    // The gametests (package gametest) and their template are for dev runs only (runClient / runServer run them
+    // from the build output); the released jar leaves them out.
+    exclude 'com/temog/notminelegacy/ohnomoremeteors/gametest/**'
+    exclude 'data/ohnomoremeteors/structures/platform.nbt'
 }
 
 tasks.withType(JavaCompile).configureEach {

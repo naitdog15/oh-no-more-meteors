@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "mode=off,powered=false": { "model": "ohnomoremeteors:block/meteoric_magnet_off" },
+    "mode=off,powered=true": { "model": "ohnomoremeteors:block/meteoric_magnet_off" },
+    "mode=pull,powered=false": { "model": "ohnomoremeteors:block/meteoric_magnet_pull" },
+    "mode=pull,powered=true": { "model": "ohnomoremeteors:block/meteoric_magnet_pull" },
+    "mode=push,powered=false": { "model": "ohnomoremeteors:block/meteoric_magnet_push" },
+    "mode=push,powered=true": { "model": "ohnomoremeteors:block/meteoric_magnet_push" }
+  }
+}

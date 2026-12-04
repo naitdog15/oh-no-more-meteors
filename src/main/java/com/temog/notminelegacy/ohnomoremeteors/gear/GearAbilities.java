@@ -6,7 +6,6 @@ import com.temog.notminelegacy.ohnomoremeteors.OhNoMoreMeteors;
 import com.temog.notminelegacy.ohnomoremeteors.registry.ModArmorMaterials;
 import com.temog.notminelegacy.ohnomoremeteors.registry.ModTiers;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -42,7 +41,7 @@ import net.minecraftforge.registries.RegistryObject;
  *  - sword and axe hits set the target on fire (3 s / 2 s).
  *  - full armour set: immune to fire, burning, lava and magma-floor damage; fire goes out once the wearer leaves
  *    fire or lava. Each 10 seconds of burning or lava, added up, costs each armour piece 1 durability.
- * Meteoric has no ability: its strength is durability.
+ * Meteoric gear's ability is magnetism (Pull / Push), in the magnet package.
  */
 @Mod.EventBusSubscriber(modid = OhNoMoreMeteors.MODID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public final class GearAbilities {
@@ -98,11 +97,9 @@ public final class GearAbilities {
     public static void onHurt(LivingHurtEvent event) {
         LivingEntity victim = event.getEntity();
         DamageSource source = event.getSource();
-        if (victim.level().isClientSide()
-                || !(source.getEntity() instanceof LivingEntity attacker)
-                || source.getDirectEntity() != attacker
-                || source.is(DamageTypeTags.IS_PROJECTILE)) {
-            return; // melee hits only
+        LivingEntity attacker = MeleeHits.meleeAttacker(source);
+        if (victim.level().isClientSide() || attacker == null || event.getAmount() <= 0.0F) {
+            return; // real melee hits only: not thorns (wearer named as both cause and direct entity), not shield blocks
         }
         ItemStack weapon = attacker.getMainHandItem();
         boolean blade = weapon.getItem() instanceof SwordItem || weapon.getItem() instanceof AxeItem;

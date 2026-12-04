@@ -612,12 +612,13 @@ public final class CraterBuilder {
             lastCoreStats += ", margin " + carve.margin + ", core y " + carve.coreY;
         }
 
-        // Cindrite: now and then a small sealed lava pocket inside the lump (never where it could run out).
+        // Cindrite: now and then a small sealed lava pocket inside the lump (never where it could run out, see lavaPocketSealed).
         if (variant == MeteorVariant.CINDRITE && random.nextDouble() < Config.CINDRITE_LAVA_POCKET_CHANCE.get()) {
             int want = 1 + random.nextInt(Math.max(1, Config.CINDRITE_LAVA_POCKET_MAX.get()));
             List<double[]> inner = new ArrayList<>(chosen);
             inner.sort(Comparator.comparingDouble(c -> c[0]));
             int placed = 0;
+            StringBuilder at = new StringBuilder();
             for (double[] c : inner) {
                 if (placed >= want) {
                     break;
@@ -626,12 +627,13 @@ public final class CraterBuilder {
                     continue;
                 }
                 pos.set((int) c[2], (int) c[3], (int) c[4]);
-                if (sealedBelowAndSides(level, pos)) {
+                if (lavaPocketSealed(level, pos)) {
                     level.setBlock(pos, Blocks.LAVA.defaultBlockState(), WRITE_FLAGS);
                     placed++;
+                    at.append(placed > 1 ? "; " : "").append(pos.getX()).append(' ').append(pos.getY()).append(' ').append(pos.getZ());
                 }
             }
-            lastCoreStats += ", lava " + placed;
+            lastCoreStats += ", lava " + placed + (placed > 0 ? " at " + at : "");
         }
 
         if (variant == MeteorVariant.RIMERITE && writes < cap && hollow != null && !(wet != null && wet.lava())) {
@@ -697,19 +699,31 @@ public final class CraterBuilder {
         return core;
     }
 
-    /** True when the blocks below and on all four sides are solid, non-fluid blocks (lava placed here cannot flow out). */
-    private static boolean sealedBelowAndSides(ServerLevel level, BlockPos pos) {
+    /**
+     * True when lava placed at {@code pos} cannot run out, now or a few ticks later (public: a test seam, no behaviour of
+     * its own). Below and on all four sides: a solid, face-sturdy, non-fluid block that is neither a gravity block (sand,
+     * gravel, concrete powder: it can drop away once a neighbour update reaches it, opening the pocket) nor a block lava
+     * burns away (logs, planks, wool). Above (lava never flows up, so air is fine): no fluid and no gravity block that
+     * would fall into the pocket and wipe it out.
+     */
+    public static boolean lavaPocketSealed(ServerLevel level, BlockPos pos) {
         for (Direction d : new Direction[]{Direction.DOWN, Direction.NORTH, Direction.SOUTH, Direction.EAST, Direction.WEST}) {
             BlockPos n = pos.relative(d);
             if (level.isOutsideBuildHeight(n) || !level.hasChunkAt(n)) {
                 return false;
             }
             BlockState st = level.getBlockState(n);
-            if (st.isAir() || !st.getFluidState().isEmpty() || !st.isFaceSturdy(level, n, d.getOpposite())) {
+            if (st.isAir() || !st.getFluidState().isEmpty() || !st.isFaceSturdy(level, n, d.getOpposite())
+                    || st.getBlock() instanceof net.minecraft.world.level.block.Fallable || st.ignitedByLava()) {
                 return false;
             }
         }
-        return true;
+        BlockPos up = pos.above();
+        if (level.isOutsideBuildHeight(up) || !level.hasChunkAt(up)) {
+            return false;
+        }
+        BlockState above = level.getBlockState(up);
+        return above.getFluidState().isEmpty() && !(above.getBlock() instanceof net.minecraft.world.level.block.Fallable);
     }
 
     /** The rock around the ore in a meteorite lump, per variant (public: the Komit Kitty capsule's outer shell reuses it). */

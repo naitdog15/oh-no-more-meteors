@@ -36,5 +36,10 @@ public final class ModParticleProviders {
         event.registerSpriteSet(ModParticles.RIMERITE_BIG_PLUME.get(), s -> new VariantBigSmokeParticle.Provider(s, VariantBigSmokeParticle.Palette.RIMERITE, 5.0F));
         event.registerSpriteSet(ModParticles.VEYRITE_BIG_SMOKE.get(), s -> new VariantBigSmokeParticle.Provider(s, VariantBigSmokeParticle.Palette.VEYRITE, 3.0F));
         event.registerSpriteSet(ModParticles.VEYRITE_BIG_PLUME.get(), s -> new VariantBigSmokeParticle.Provider(s, VariantBigSmokeParticle.Palette.VEYRITE, 5.0F));
+        event.registerSpriteSet(ModParticles.MAGNET_PULSE_IN.get(), s -> new MagnetPulseParticle.Provider(s, true));
+        event.registerSpriteSet(ModParticles.MAGNET_PULSE_OUT.get(), s -> new MagnetPulseParticle.Provider(s, false));
+        event.registerSpriteSet(ModParticles.VEYRITE_TEAR_HANG.get(), s -> new VeyriteTearParticle.Provider(s, VeyriteTearParticle.Phase.HANG));
+        event.registerSpriteSet(ModParticles.VEYRITE_TEAR_FALL.get(), s -> new VeyriteTearParticle.Provider(s, VeyriteTearParticle.Phase.FALL));
+        event.registerSpriteSet(ModParticles.VEYRITE_TEAR_LAND.get(), s -> new VeyriteTearParticle.Provider(s, VeyriteTearParticle.Phase.LAND));
     }
 }

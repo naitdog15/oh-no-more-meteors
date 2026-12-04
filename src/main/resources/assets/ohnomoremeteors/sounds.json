@@ -546,5 +546,29 @@
       {"name": "ohnomoremeteors:distant/veyrite/far/3", "pitch": 0.8, "attenuation_distance": 16}
     ],
     "subtitle": "subtitles.ohnomoremeteors.komit_kitty.arrival"
+  },
+  "item.magnet.switch": {
+    "sounds": [
+      {"name": "minecraft:block.copper.place", "type": "event"}
+    ],
+    "subtitle": "subtitles.ohnomoremeteors.magnet_switch"
+  },
+  "item.veyrite.resonance_hum": {
+    "sounds": [
+      {"name": "minecraft:block.amethyst_block.resonate", "type": "event"}
+    ],
+    "subtitle": "subtitles.ohnomoremeteors.resonance_hum"
+  },
+  "block.veyrite.decay_collapse": {
+    "sounds": [
+      {"name": "minecraft:block.glass.break", "type": "event"}
+    ],
+    "subtitle": "subtitles.ohnomoremeteors.decay_collapse"
+  },
+  "block.meteoric_rock.imprint": {
+    "sounds": [
+      {"name": "minecraft:block.amethyst_block.chime", "type": "event"}
+    ],
+    "subtitle": "subtitles.ohnomoremeteors.imprint"
   }
 }

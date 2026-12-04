@@ -16,8 +16,8 @@ import net.minecraftforge.common.TierSortingRegistry;
 import java.util.List;
 
 /**
- * Tool tiers of the three meteor metals, sorted into the vanilla ladder:
- * stone &lt; rimerite &lt; iron &lt; meteoric &lt; cindrite &lt; diamond.
+ * Tool tiers of the four meteor metals, sorted into the vanilla ladder:
+ * stone &lt; rimerite &lt; iron &lt; meteoric &lt; cindrite &lt; veyrite &lt; diamond.
  * Each tier is repaired with its forge:ingots/&lt;metal&gt; tag (meteoric = Oh My Meteors' meteoric alloy).
  */
 public final class ModTiers {
@@ -31,6 +31,10 @@ public final class ModTiers {
     // Just under diamond (cannot mine obsidian); its strength is toughness and the heat abilities.
     public static final Tier CINDRITE = register("cindrite", "cindrite", 2, 1100, 7.5F, 2.5F, 12,
             List.of(METEORIC), List.of(Tiers.DIAMOND));
+    // A little stronger and faster than Cindrite but less durable; mining level stays 2 (no obsidian) so diamond keeps
+    // its place. Declared after CINDRITE: the sorting reference must already be initialised.
+    public static final Tier VEYRITE = register("veyrite", "veyrite", 2, 850, 8.0F, 3.0F, 14,
+            List.of(CINDRITE), List.of(Tiers.DIAMOND));
 
     private static Tier register(String name, String ingot, int level, int uses, float speed, float damage,
                                  int enchantment, List<Object> after, List<Object> before) {

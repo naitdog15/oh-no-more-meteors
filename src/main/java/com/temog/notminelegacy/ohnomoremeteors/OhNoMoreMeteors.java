@@ -34,6 +34,7 @@ public class OhNoMoreMeteors {
         com.temog.notminelegacy.ohnomoremeteors.registry.ModParticles.PARTICLES.register(modBus);
         ModBlocks.BLOCKS.register(modBus);
         ModItems.ITEMS.register(modBus);
+        com.temog.notminelegacy.ohnomoremeteors.registry.ModEnchantments.ENCHANTMENTS.register(modBus);
         ModCreativeTabs.TABS.register(modBus);
         com.temog.notminelegacy.ohnomoremeteors.registry.ModFrostery.register(modBus);
         com.temog.notminelegacy.ohnomoremeteors.gear.GearAbilities.LOOT_MODIFIERS.register(modBus);

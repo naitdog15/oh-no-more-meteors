@@ -69,6 +69,13 @@ public final class ModSounds {
     public static final RegistryObject<SoundEvent> KOMIT_KITTY_WARNING = register("komit_kitty.warning");
     public static final RegistryObject<SoundEvent> KOMIT_KITTY_ARRIVAL = register("komit_kitty.arrival");
     public static final RegistryObject<SoundEvent> DISTANT_VEYRITE_VERY_FAR = register("distant.veyrite.very_far");
+    // ---- Magnet mode switch (2026-11-28). PLACEHOLDER take: points at the vanilla copper place event. ----
+    public static final RegistryObject<SoundEvent> MAGNET_SWITCH = register("item.magnet.switch");
+    // ---- Veyrite Decay Resonance (2026-11-28). PLACEHOLDER takes: point at the vanilla amethyst resonate and glass break events. ----
+    public static final RegistryObject<SoundEvent> VEYRITE_RESONANCE_HUM = register("item.veyrite.resonance_hum");
+    public static final RegistryObject<SoundEvent> VEYRITE_DECAY_COLLAPSE = register("block.veyrite.decay_collapse");
+    // ---- Meteoric imprint on hot rock (2026-11-28). PLACEHOLDER take: points at the vanilla amethyst chime event. ----
+    public static final RegistryObject<SoundEvent> METEORIC_ROCK_IMPRINT = register("block.meteoric_rock.imprint");
 
     // ---- Sound types handed to BlockBehaviour.Properties#sound ----
     public static final SoundType CINDRITE_TYPE = new ForgeSoundType(1.0F, 1.0F,

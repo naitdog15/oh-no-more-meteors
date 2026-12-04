@@ -56,6 +56,11 @@ public final class ModFrostery {
     public static final RegistryObject<BlockEntityType<FrosteryBlockEntity>> FROSTERY_BLOCK_ENTITY = BLOCK_ENTITIES.register("frostery",
             () -> BlockEntityType.Builder.of(FrosteryBlockEntity::new, FROSTERY.get()).build(null));
 
+    /** Block entity of the Meteoric Magnet block (shares this register: it is already wired to the mod bus). */
+    @SuppressWarnings("DataFlowIssue")
+    public static final RegistryObject<BlockEntityType<com.temog.notminelegacy.ohnomoremeteors.magnet.MeteoricMagnetBlockEntity>> METEORIC_MAGNET_BLOCK_ENTITY = BLOCK_ENTITIES.register("meteoric_magnet",
+            () -> BlockEntityType.Builder.of(com.temog.notminelegacy.ohnomoremeteors.magnet.MeteoricMagnetBlockEntity::new, ModBlocks.METEORIC_MAGNET.get()).build(null));
+
     public static final RegistryObject<MenuType<FrosteryMenu>> FROSTERY_MENU = MENUS.register("frostery",
             () -> new MenuType<>(FrosteryMenu::new, FeatureFlags.VANILLA_SET));
 

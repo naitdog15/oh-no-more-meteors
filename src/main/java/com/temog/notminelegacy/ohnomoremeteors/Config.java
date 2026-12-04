@@ -19,6 +19,9 @@ import net.minecraftforge.common.ForgeConfigSpec;
  *  - meteoricRock : WP-BUGS (Oh My, Meteors! meteoric rock water quench mixin), pass 2
  *  - ommFixes     : WP-BUGS (patches for Oh My, Meteors! 1.5.0 bugs), pass 2
  *  - komitKitty   : meteor.kitty (the Komit Kitty shower)
+ *  - imprint      : imprint.* (meteoric imprint on materials, its glint and tooltip, recipe carry-through), 2026-11-28
+ *  - magnetism    : gear.MagnetismEnchantment + magnet.* (Meteoric gear Pull/Push and the Magnetism enchantment)
+ *  - veyriteGear  : gear.VeyriteGear + veyrite.* (tools / weapons / armour abilities of the Veyrite gear)
  *
  * Temperatures are in TU, the Not Mine Legacy thermal unit: a biome-like index where plains are about 0.8,
  * deserts about 2.0 and snowy biomes about 0.0 or below. Block heat sources (lava, fire, magma) are signed
@@ -189,6 +192,80 @@ public final class Config {
     // ---- OMM meteoric rock (pass 2) ----
     public static final ForgeConfigSpec.BooleanValue METEORIC_ROCK_WATER_QUENCH;
     public static final ForgeConfigSpec.BooleanValue METEORIC_ROCK_SOUNDS;
+    /** What flint and steel / a fire charge do to unpreserved meteoric rock (2026-11-28, imprint S2). */
+    public enum ReheatMode { DISABLED, COST, VANILLA }
+    public static final ForgeConfigSpec.EnumValue<ReheatMode> METEORIC_ROCK_REHEAT;
+    public static final ForgeConfigSpec.IntValue METEORIC_ROCK_REHEAT_DURABILITY_COST;
+    public static final ForgeConfigSpec.BooleanValue METEORIC_ROCK_PLACED_COLD;
+
+    // ---- imprint / magnetism / Veyrite gear (2026-11-28) ----
+    public static final ForgeConfigSpec.BooleanValue IMPRINT_ENABLED;
+    public static final ForgeConfigSpec.BooleanValue IMPRINT_GLINT;
+    public static final ForgeConfigSpec.IntValue IMPRINT_TICKS;
+    public static final ForgeConfigSpec.BooleanValue IMPRINT_BOOKS;
+    public static final ForgeConfigSpec.IntValue IMPRINT_BOOK_LEVEL;
+    public static final ForgeConfigSpec.IntValue IMPRINT_MAX_TRACKED_PER_LEVEL;
+    public static final ForgeConfigSpec.BooleanValue IMPRINT_CARRY_CRAFTING;
+    public static final ForgeConfigSpec.BooleanValue IMPRINT_CARRY_FURNACE;
+    public static final ForgeConfigSpec.BooleanValue IMPRINT_CARRY_SMITHING;
+    public static final ForgeConfigSpec.BooleanValue IMPRINT_GRINDSTONE_XP;
+    public static final ForgeConfigSpec.BooleanValue IMPRINT_ANVIL_PROMOTION;
+    public static final ForgeConfigSpec.BooleanValue MAGNETISM_ENABLED;
+    public static final ForgeConfigSpec.DoubleValue MAGNET_TOOL_RANGE;
+    public static final ForgeConfigSpec.DoubleValue MAGNET_ARMOUR_RANGE_PER_PIECE;
+    public static final ForgeConfigSpec.DoubleValue MAGNET_MAX_RANGE;
+    public static final ForgeConfigSpec.DoubleValue MAGNET_ARMOUR_MAX_RANGE;
+    public static final ForgeConfigSpec.DoubleValue MAGNET_ENCHANT_STRENGTH;
+    public static final ForgeConfigSpec.DoubleValue MAGNET_ENCHANT_BASE_RANGE;
+    public static final ForgeConfigSpec.IntValue MAGNET_MAX_ITEMS_PER_TICK;
+    public static final ForgeConfigSpec.DoubleValue MAGNET_ARMOUR_FIELD_CAP;
+    public static final ForgeConfigSpec.BooleanValue MAGNET_AFFECTS_MOBS;
+    public static final ForgeConfigSpec.BooleanValue MAGNET_AFFECTS_PLAYERS;
+    public static final ForgeConfigSpec.BooleanValue MAGNET_LIGHTNING_IN_STORM;
+    public static final ForgeConfigSpec.IntValue MAGNET_LIGHTNING_ONE_IN;
+    public static final ForgeConfigSpec.BooleanValue MAGNET_PULSE_PARTICLES;
+    public static final ForgeConfigSpec.BooleanValue MAGNET_BLOCK_ENABLED;
+    public static final ForgeConfigSpec.DoubleValue MAGNET_BLOCK_RANGE;
+    public static final ForgeConfigSpec.DoubleValue MAGNET_BLOCK_STRENGTH;
+    public static final ForgeConfigSpec.BooleanValue MAGNET_BLOCK_AFFECTS_MOBS;
+    public static final ForgeConfigSpec.BooleanValue MAGNET_BLOCK_AFFECTS_PLAYERS;
+    public static final ForgeConfigSpec.IntValue MAGNET_BLOCK_PLAYER_RANGE;
+    public static final ForgeConfigSpec.IntValue MAGNET_BLOCK_SERVER_BUDGET;
+    public static final ForgeConfigSpec.IntValue MAGNET_BLOCK_MOB_HOLD_TICKS;
+    public static final ForgeConfigSpec.BooleanValue VEYRITE_TOOL_ABILITIES;
+    public static final ForgeConfigSpec.IntValue DECAY_MAX_BLOCKS;
+    public static final ForgeConfigSpec.IntValue DECAY_BASE_TICKS;
+    public static final ForgeConfigSpec.IntValue DECAY_SIZE_SLOWDOWN;
+    public static final ForgeConfigSpec.IntValue DECAY_CONCURRENT;
+    public static final ForgeConfigSpec.IntValue DECAY_CLOUD_DELAY_TICKS;
+    public static final ForgeConfigSpec.IntValue DECAY_MAX_CLOUDS_PER_ZONE;
+    public static final ForgeConfigSpec.IntValue DECAY_MAX_OWNER_DISTANCE;
+    public static final ForgeConfigSpec.IntValue DECAY_MAX_ZONES_PER_LEVEL;
+    public static final ForgeConfigSpec.IntValue DECAY_MAX_ZONES_PER_PLAYER;
+    public static final ForgeConfigSpec.IntValue DECAY_CORNER_TIMEOUT_TICKS;
+    public static final ForgeConfigSpec.IntValue DECAY_PAUSED_TIMEOUT_TICKS;
+    public static final ForgeConfigSpec.IntValue RESONANCE_MAX_STREAK;
+    public static final ForgeConfigSpec.DoubleValue RESONANCE_PER_STEP;
+    public static final ForgeConfigSpec.IntValue RESONANCE_IDLE_TICKS;
+    public static final ForgeConfigSpec.IntValue DECAY_PARTICLES_PER_SECOND;
+    public static final ForgeConfigSpec.BooleanValue VEYRITE_WEAPON_ABILITIES;
+    public static final ForgeConfigSpec.IntValue RADIATION_MAX_STACKS;
+    public static final ForgeConfigSpec.IntValue RADIATION_DECAY_TICKS;
+    public static final ForgeConfigSpec.DoubleValue MUTAGEN_BASE_CHANCE;
+    public static final ForgeConfigSpec.DoubleValue MUTAGEN_PER_STACK;
+    public static final ForgeConfigSpec.BooleanValue IRRADIATED_DEATH_CLOUD;
+    public static final ForgeConfigSpec.DoubleValue IRRADIATED_DEATH_SPACING;
+    public static final ForgeConfigSpec.IntValue IRRADIATED_DEATH_COOLDOWN_TICKS;
+    public static final ForgeConfigSpec.BooleanValue VEYRITE_ARMOUR_ABILITIES;
+    public static final ForgeConfigSpec.IntValue RADIATION_SHELL_THRESHOLD_FEW;
+    public static final ForgeConfigSpec.IntValue RADIATION_SHELL_THRESHOLD_MANY;
+    public static final ForgeConfigSpec.DoubleValue RADIATION_SHELL_CHANCE_PER_WEIGHT;
+    public static final ForgeConfigSpec.DoubleValue RADIATION_SHELL_FULL_SET_MULTIPLIER;
+    public static final ForgeConfigSpec.DoubleValue RADIATION_SHELL_PIECE_WEIGHT;
+    public static final ForgeConfigSpec.DoubleValue RADIATION_SHELL_CHEST_WEIGHT;
+    public static final ForgeConfigSpec.DoubleValue RADIATION_SHELL_EXTRA_PIECE_BONUS;
+    public static final ForgeConfigSpec.IntValue RADIATION_SHELL_CHARGE_TICKS;
+    public static final ForgeConfigSpec.BooleanValue VEYRITE_FULL_SET_POISON_IMMUNITY;
 
     // ---- OMM bug fixes (pass 2) ----
     public static final ForgeConfigSpec.BooleanValue FIX_BASIC_LASER_RADIUS;
@@ -570,7 +647,7 @@ public final class Config {
                 .defineInRange("rimeriteThawToRimeWornChance", 0.25D, 0.0D, 1.0D);
         b.pop();
 
-        b.comment("Abilities of the meteor gear. Meteoric gear has none (its strength is durability).").push("gear");
+        b.comment("Abilities of the meteor gear. Meteoric gear's magnetism (Pull / Push) is set in the [magnetism] section.").push("gear");
         RIMERITE_ABILITIES = b.comment("Rimerite 'cool' abilities: pickaxe turns magma blocks into obsidian (not with Silk Touch) and keeps ice, shovel finds snowballs in sand and an extra one in snow layers,",
                         "hoe finds snowballs in leaves and grass, sword/axe chill targets and hit fire mobs harder, full armour chills melee attackers.",
                         "No snowball or magma bonus with Silk Touch.")
@@ -615,6 +692,213 @@ public final class Config {
         METEORIC_ROCK_SOUNDS = b.comment("Meteoric rock plays this add-on's own break/step/place/hit/fall sounds instead of vanilla stone.",
                         "Also read on each client from its own config file: keep it the same on the server and all clients.")
                 .define("meteoricRockSounds", true);
+        METEORIC_ROCK_REHEAT = b.comment("What flint and steel or a fire charge does to meteoric rock that is not preserved.",
+                        "DISABLED (default): nothing; the rock only gets hot in a meteor landing, so imprints stay limited to landings.",
+                        "COST: Oh My, Meteors! reheating (normal -> mid -> hot), but each step costs durability or one fire charge.",
+                        "VANILLA: Oh My, Meteors! free reheating. Note: COST and VANILLA let players make hot rock again and again,",
+                        "which reopens unlimited imprint farms.")
+                .defineEnum("meteoricRockReheat", ReheatMode.DISABLED);
+        METEORIC_ROCK_REHEAT_DURABILITY_COST = b.comment("COST only: flint and steel durability spent per reheat step (a fire charge is always used up). Creative players pay nothing.")
+                .defineInRange("meteoricRockReheatDurabilityCost", 8, 0, 64);
+        METEORIC_ROCK_PLACED_COLD = b.comment("Meteoric rock placed from its item (by a player, a dispenser or any other automation) starts normal (cold) instead of hot.",
+                        "Without this, silk-touching hot rock and placing it again gives fresh hot rock every time (an unlimited imprint farm).",
+                        "Rock left by a meteor landing is not affected.")
+                .define("meteoricRockPlacedCold", true);
+        b.pop();
+
+        b.comment("Meteoric imprint: a material resting on HOT meteoric rock is imprinted, and carries the imprint into equipment",
+                        "it is crafted into (as the Magnetism enchantment).",
+                        "JEI info pages (with JEI installed) are written from each client's own copy of this section, on world join.")
+                .push("imprint");
+        IMPRINT_ENABLED = b.comment("Master switch for imprinting and its carry-through. Off: nothing new is imprinted, imprints are not carried,",
+                        "and the imprint tooltip is hidden. Already imprinted items keep their data (they still do not stack with plain ones).",
+                        "Also read on each client from its own config file (tooltip, JEI page): keep it the same on the server and all clients.")
+                .define("imprintEnabled", true);
+        IMPRINT_GLINT = b.comment("Imprinted materials show the enchantment glint.",
+                        "Also read on each client from its own config file: keep it the same on the server and all clients.")
+                .define("imprintGlint", true);
+        IMPRINT_TICKS = b.comment("Ticks (20 = 1 second) an item must rest on hot meteoric rock before it is imprinted. Checked once a second,",
+                        "so the real wait can be up to 20 ticks longer.")
+                .defineInRange("imprintTicks", 100, 20, 1200);
+        IMPRINT_BOOKS = b.comment("A plain book resting on hot meteoric rock becomes an enchanted book of Magnetism.")
+                .define("imprintBooks", true);
+        IMPRINT_BOOK_LEVEL = b.comment("Magnetism level of the enchanted book a book on hot rock becomes (1 - 3).")
+                .defineInRange("imprintBookLevel", 1, 1, 3);
+        IMPRINT_MAX_TRACKED_PER_LEVEL = b.comment("Lag guard: at most this many loose items per dimension are watched for imprinting at once.",
+                        "Only items that could be imprinted (and plain books) are watched; items beyond the cap are never imprinted.")
+                .defineInRange("imprintMaxTrackedPerLevel", 512, 16, 8192);
+        IMPRINT_CARRY_CRAFTING = b.comment("Crafting (crafting table and the 2x2 inventory grid) carries imprints. Equipment gets Magnetism by the share of",
+                        "imprinted ingredients (all = III, half or more = II, less = I; recipe filler such as string, leather and templates",
+                        "is left out); a material (nuggets to an ingot) stays imprinted only when every ingredient is; anything else, and any",
+                        "recipe that gives more items than imprinted ingredients (block to 9 ingots), comes out plain.")
+                .define("carryCrafting", true);
+        IMPRINT_CARRY_FURNACE = b.comment("The furnace, blast furnace and smoker carry an imprint from the input to the result (raw ore to ingot).",
+                        "Imprinted and plain results never mix in the output slot (the furnace waits until it is emptied); that guard stays on",
+                        "even when this is off. The Frostery never carries.")
+                .define("carryFurnace", true);
+        IMPRINT_CARRY_SMITHING = b.comment("Smithing upgrades (such as netherite) carry an imprint from the addition: the base counts as one plain",
+                        "ingredient, so an imprinted addition gives at least Magnetism II; a higher Magnetism already on the base is kept.",
+                        "Armour trims never carry. Also read on each client from its own config file.")
+                .define("carrySmithing", true);
+        IMPRINT_GRINDSTONE_XP = b.comment("Grinding Magnetism off gear or a book gives experience like other enchantments. Off (default): Magnetism gives",
+                        "no experience. An imprinted material put alone in a grindstone always comes out plain with no experience.")
+                .define("grindstoneXp", false);
+        IMPRINT_ANVIL_PROMOTION = b.comment("Combining two items or books with the same Magnetism level in an anvil raises it by one (vanilla rule).",
+                        "Off (default): the result keeps the higher of the two levels, so Magnetism only comes from imprints.",
+                        "Also read on each client from its own config file.")
+                .define("anvilPromotion", false);
+        b.pop();
+
+        b.comment("Magnetism: the Pull / Push of Meteoric gear and the (lighter) Magnetism enchantment.",
+                        "JEI info pages (with JEI installed) are written from each client's own copy of this section, on world join.").push("magnetism");
+        MAGNETISM_ENABLED = b.comment("Master switch. Off: Meteoric gear and the Magnetism enchantment do nothing (the enchantment stays registered,",
+                        "so items keep it). Sneak + right-click in the air with a tool or weapon cycles Off / Pull / Push; armour",
+                        "modes are set in the picker (key G by default). Also read on each client from its own config file.")
+                .define("magnetismEnabled", true);
+        MAGNET_TOOL_RANGE = b.comment("Blocks: how far a held Meteoric tool pulls or pushes metal items (before the armour bonus).")
+                .defineInRange("magnetToolRange", 4.0D, 1.0D, 16.0D);
+        MAGNET_ARMOUR_RANGE_PER_PIECE = b.comment("Blocks: each worn Meteoric armour piece (any mode) adds this to a held Meteoric tool's range.",
+                        "The armour field itself reaches this far per active Meteoric piece (half of it per Magnetism-only piece).")
+                .defineInRange("magnetArmourRangePerPiece", 2.0D, 0.0D, 8.0D);
+        MAGNET_MAX_RANGE = b.comment("Blocks: the longest range a held tool or enchanted item reaches (with the armour bonus). It caps held tools and enchant range only; armour uses magnetArmourMaxRange.")
+                .defineInRange("magnetMaxRange", 12.0D, 1.0D, 32.0D);
+        MAGNET_ARMOUR_MAX_RANGE = b.comment("Blocks: the longest range of the armour field.")
+                .defineInRange("magnetArmourMaxRange", 8.0D, 1.0D, 32.0D);
+        MAGNET_ENCHANT_STRENGTH = b.comment("Strength per Magnetism level on gear that is not Meteoric (a Meteoric piece is 1.0; Magnetism III = 3 x this).")
+                .defineInRange("magnetismEnchantStrength", 0.25D, 0.0D, 1.0D);
+        MAGNET_ENCHANT_BASE_RANGE = b.comment("Blocks: range of a held Magnetism tool that is not Meteoric = this + its Magnetism level (no armour bonus),",
+                        "never more than magnetToolRange (Magnetism is the lighter magnet). Default 1.0: I = 2, II = 3, III = 4 blocks.")
+                .defineInRange("magnetEnchantBaseRange", 1.0D, 0.0D, 16.0D);
+        MAGNET_MAX_ITEMS_PER_TICK = b.comment("Lag guard: at most this many item entities (the nearest) are moved per player per magnet update.")
+                .defineInRange("magnetMaxItemsPerTick", 16, 1, 128);
+        MAGNET_ARMOUR_FIELD_CAP = b.comment("The armour field is the sum of the worn pieces (Pull +, Push -), capped to this size either way",
+                        "(a Meteoric piece counts 1.0, so 2.0 = two pieces in the same mode).")
+                .defineInRange("magnetArmourFieldCap", 2.0D, 0.25D, 8.0D);
+        MAGNET_AFFECTS_MOBS = b.comment("Weapon hits and the armour field move metallic mobs (iron golems, mobs wearing or holding metal).")
+                .define("magnetAffectsMobs", true);
+        MAGNET_AFFECTS_PLAYERS = b.comment("Weapon hits and the armour field also move other players wearing or holding metal.",
+                        "Only when the server has PvP on and the players are not on the same team.")
+                .define("magnetAffectsPlayers", false);
+        MAGNET_LIGHTNING_IN_STORM = b.comment("In a thunderstorm, a player under open sky with two or more armour pieces in Pull may be struck by lightning.",
+                        "Note: that lightning can also charge creepers or change mobs nearby, like any lightning.")
+                .define("magnetLightningInStorm", false);
+        MAGNET_LIGHTNING_ONE_IN = b.comment("Lightning chance: 1 in this many per armour update (every 4 ticks), so 12000 is about once per 40 minutes of storm.")
+                .defineInRange("magnetLightningOneIn", 12000, 100, 1000000);
+        MAGNET_PULSE_PARTICLES = b.comment("Show the pulse rings around players whose magnet gear is on (hand rings for tools, chest rings for armour).",
+                        "Also read on each client from its own config file (each player can turn it off; the 'minimal' particle setting hides them too).")
+                .define("magnetPulseParticles", true);
+        b.comment("The Meteoric Magnet block (placed; Off / Pull / Push by right-click, off with a redstone signal).").push("block");
+        MAGNET_BLOCK_ENABLED = b.comment("The Meteoric Magnet block works (it also needs magnetismEnabled).")
+                .define("magnetBlockEnabled", true);
+        MAGNET_BLOCK_RANGE = b.comment("Blocks: field radius of the Meteoric Magnet block. Never more than magnetArmourMaxRange (checked when read).")
+                .defineInRange("magnetBlockRange", 4.0D, 1.0D, 8.0D);
+        MAGNET_BLOCK_STRENGTH = b.comment("Field size of the block (1.0 = one Meteoric armour piece). Never more than magnetArmourFieldCap (checked when read).")
+                .defineInRange("magnetBlockStrength", 1.0D, 0.25D, 2.0D);
+        MAGNET_BLOCK_AFFECTS_MOBS = b.comment("The block moves metal-clad mobs (it also needs magnetAffectsMobs). Bosses, pets and mounts are never moved.")
+                .define("magnetBlockAffectsMobs", true);
+        MAGNET_BLOCK_AFFECTS_PLAYERS = b.comment("The block moves players wearing or holding metal. Also needs magnetAffectsPlayers and server PvP.")
+                .define("magnetBlockAffectsPlayers", false);
+        MAGNET_BLOCK_PLAYER_RANGE = b.comment("The block only works while a non-spectator player is within this many blocks (no unattended magnets).")
+                .defineInRange("magnetBlockPlayerRange", 32, 8, 128);
+        MAGNET_BLOCK_SERVER_BUDGET = b.comment("Lag guard: the most entities all Meteoric Magnet blocks together may move per server tick.")
+                .defineInRange("magnetBlockServerBudget", 256, 16, 4096);
+        MAGNET_BLOCK_MOB_HOLD_TICKS = b.comment("A mob moved continuously by a block for about this many ticks is left alone for half as long (no pinning).")
+                .defineInRange("magnetBlockMobHoldTicks", 200, 20, 6000);
+        b.pop();
+        b.pop();
+
+        b.comment("Abilities of the Veyrite gear (green and purple, alien radiation). Each part can be turned off on its own.",
+                        "JEI info pages (with JEI installed) are written from each client's own copy of this section, on world join.")
+                .push("veyriteGear");
+        b.comment("Veyrite pickaxe, axe, shovel and hoe: Decay Resonance.").push("tools");
+        VEYRITE_TOOL_ABILITIES = b.comment("Sneak + right-click two corners to mark a zone whose blocks slowly decay and drop to you; mining the same block",
+                        "type in a row builds speed (resonance). Also read on each client from its own config file (tooltips, JEI page).")
+                .define("veyriteToolAbilities", true);
+        DECAY_MAX_BLOCKS = b.comment("Largest decay zone, counted as the whole box between the two corners (4 x 4 x 4 = 64). A bigger box is refused.")
+                .defineInRange("decayMaxBlocks", 64, 1, 256);
+        DECAY_BASE_TICKS = b.comment("Ticks one stone-hard block takes to decay (20 ticks = 1 second). Harder blocks take longer (up to 4x), softer ones",
+                        "down to half; bigger zones are slower per block (see decaySizeSlowdown) and resonance speeds it up.")
+                .defineInRange("decayBaseTicks", 40, 5, 1200);
+        DECAY_SIZE_SLOWDOWN = b.comment("Blocks: each block of decay takes (1 + selected blocks / this) times longer, so big zones are slower per block.")
+                .defineInRange("decaySizeSlowdown", 32, 1, 1024);
+        DECAY_CONCURRENT = b.comment("How many blocks of one zone decay at the same time.")
+                .defineInRange("decayConcurrent", 2, 1, 8);
+        DECAY_CLOUD_DELAY_TICKS = b.comment("Ticks after a block decays before its small poison cloud appears.")
+                .defineInRange("decayCloudDelayTicks", 10, 0, 200);
+        DECAY_MAX_CLOUDS_PER_ZONE = b.comment("Most small poison clouds one zone has at the same time. 0 = no clouds.")
+                .defineInRange("decayMaxCloudsPerZone", 3, 0, 16);
+        DECAY_MAX_OWNER_DISTANCE = b.comment("Blocks: a zone pauses while its owner is further than this from its centre, and goes on when they come back.")
+                .defineInRange("decayMaxOwnerDistance", 24, 4, 128);
+        DECAY_MAX_ZONES_PER_LEVEL = b.comment("Lag guard: most decay zones alive in one dimension at the same time.")
+                .defineInRange("decayMaxZonesPerLevel", 64, 1, 1024);
+        DECAY_MAX_ZONES_PER_PLAYER = b.comment("Most decay zones one player runs at the same time (each tool runs at most one).")
+                .defineInRange("decayMaxZonesPerPlayer", 2, 1, 16);
+        DECAY_CORNER_TIMEOUT_TICKS = b.comment("Ticks the first corner waits for the second click before it is forgotten (600 = 30 seconds).")
+                .defineInRange("decayCornerTimeoutTicks", 600, 20, 12000);
+        DECAY_PAUSED_TIMEOUT_TICKS = b.comment("Total ticks a decay zone may stay paused (owner too far, or a chunk not loaded) before it stops (6000 = 5 minutes).",
+                        "The time adds up over every pause of the zone. 0 = a zone waits for ever.")
+                .defineInRange("decayPausedTimeoutTicks", 6000, 0, 72000);
+        RESONANCE_MAX_STREAK = b.comment("Resonance: breaking the same block type in a row (by hand with a Veyrite tool, or in a zone) builds a streak up to",
+                        "this. 0 = no resonance.")
+                .defineInRange("resonanceMaxStreak", 10, 0, 50);
+        RESONANCE_PER_STEP = b.comment("Resonance speed bonus per streak step (0.08 = +8% mining and decay speed per step, on the streak's block type only).")
+                .defineInRange("resonancePerStep", 0.08D, 0.0D, 0.5D);
+        RESONANCE_IDLE_TICKS = b.comment("Ticks without a same-type break before the streak is lost (200 = 10 seconds).")
+                .defineInRange("resonanceIdleTicks", 200, 20, 6000);
+        DECAY_PARTICLES_PER_SECOND = b.comment("Veyrite tears dripping from each decaying zone per second (only its owner sees the zone outline and the tears).",
+                        "0 = none. Also read on each client from its own config file.")
+                .defineInRange("decayParticlesPerSecond", 4, 0, 40);
+        b.pop();
+        b.comment("Veyrite sword and axe: Radiant Wound and Mutagen.").push("weapons");
+        VEYRITE_WEAPON_ABILITIES = b.comment("Hits stack radiation on the target and may add a random debuff; a target that dies irradiated leaves a poison cloud.",
+                        "Also read on each client from its own config file (tooltips, JEI page).")
+                .define("veyriteWeaponAbilities", true);
+        RADIATION_MAX_STACKS = b.comment("Radiation stacks one target can carry. Each full-strength melee hit (attack bar 90% or more for players) adds one.")
+                .defineInRange("radiationMaxStacks", 5, 1, 20);
+        RADIATION_DECAY_TICKS = b.comment("Ticks without a Veyrite hit before a target's radiation is gone (200 = 10 seconds). Every hit restarts it.")
+                .defineInRange("radiationDecayTicks", 200, 20, 6000);
+        MUTAGEN_BASE_CHANCE = b.comment("Mutagen: base chance (0.0 - 1.0) that a hit adds one random debuff (Slowness, Weakness, Nausea, Hunger; mobs",
+                        "get Slowness or Weakness only). The chance is mutagenBaseChance + mutagenPerStack x stacks after the hit, at most 1.")
+                .defineInRange("mutagenBaseChance", 0.10D, 0.0D, 1.0D);
+        MUTAGEN_PER_STACK = b.comment("Mutagen: extra debuff chance per radiation stack (0.08 = +8% per stack).")
+                .defineInRange("mutagenPerStack", 0.08D, 0.0D, 1.0D);
+        IRRADIATED_DEATH_CLOUD = b.comment("A target that dies while irradiated bursts green and leaves a lingering poison cloud (radius 2, 5 seconds,",
+                        "Poison I). The cloud starts after 1 second, so the killer can step back; the full Veyrite set is immune.")
+                .define("irradiatedDeathCloud", true);
+        IRRADIATED_DEATH_SPACING = b.comment("Lag guard for mob farms (blocks): no burst and no cloud within this distance of another irradiated death",
+                        "burst younger than irradiatedDeathCooldownTicks.")
+                .defineInRange("irradiatedDeathSpacing", 4.0D, 0.0D, 64.0D);
+        IRRADIATED_DEATH_COOLDOWN_TICKS = b.comment("Lag guard for mob farms (ticks): see irradiatedDeathSpacing. 0 = no guard.")
+                .defineInRange("irradiatedDeathCooldownTicks", 40, 0, 1200);
+        b.pop();
+        b.comment("Veyrite armour: Radiation Shell.").push("armour");
+        VEYRITE_ARMOUR_ABILITIES = b.comment("After a few hits from the same attacker, its melee hits may poison it; the full set also makes the wearer immune to poison.",
+                        "Also read on each client from its own config file (tooltips, JEI page).")
+                .define("veyriteArmourAbilities", true);
+        RADIATION_SHELL_THRESHOLD_FEW = b.comment("Melee hits from one attacker that only build the shell's charge while 1 or 2 Veyrite pieces are worn.",
+                        "From the next hit on, that attacker's hits can poison it.")
+                .defineInRange("radiationShellThresholdFew", 3, 0, 20);
+        RADIATION_SHELL_THRESHOLD_MANY = b.comment("The same, while 3 or 4 Veyrite pieces are worn.")
+                .defineInRange("radiationShellThresholdMany", 2, 0, 20);
+        RADIATION_SHELL_CHANCE_PER_WEIGHT = b.comment("Chance per point of shell strength that a charged attacker's hit poisons it (0.12 = 12%). Shell strength =",
+                        "sum of the piece weights x (1 + radiationShellExtraPieceBonus x (pieces - 1)). Poison II from strength 4; the",
+                        "poison lasts 40 + 15 x strength ticks. Undead, spiders and other poison-immune attackers are not affected.")
+                .defineInRange("radiationShellChancePerWeight", 0.12D, 0.0D, 1.0D);
+        RADIATION_SHELL_FULL_SET_MULTIPLIER = b.comment("With all four Veyrite pieces, the shell's chance and poison duration are multiplied by this.")
+                .defineInRange("radiationShellFullSetMultiplier", 1.5D, 1.0D, 4.0D);
+        RADIATION_SHELL_PIECE_WEIGHT = b.comment("Shell weight of a Veyrite helmet, leggings or boots.")
+                .defineInRange("radiationShellPieceWeight", 1.0D, 0.0D, 4.0D);
+        RADIATION_SHELL_CHEST_WEIGHT = b.comment("Shell weight of a Veyrite chestplate.")
+                .defineInRange("radiationShellChestWeight", 1.5D, 0.0D, 4.0D);
+        RADIATION_SHELL_EXTRA_PIECE_BONUS = b.comment("Each Veyrite piece after the first makes the whole shell this much stronger (0.15 = +15% per extra piece).")
+                .defineInRange("radiationShellExtraPieceBonus", 0.15D, 0.0D, 1.0D);
+        RADIATION_SHELL_CHARGE_TICKS = b.comment("Ticks an attacker's shell charge lasts after its last hit on the wearer (200 = 10 seconds).")
+                .defineInRange("radiationShellChargeTicks", 200, 20, 6000);
+        VEYRITE_FULL_SET_POISON_IMMUNITY = b.comment("The full Veyrite set makes the wearer immune to Poison (charged Veyrite floors, potions, poison clouds).",
+                        "Only Poison: Wither and Instant Damage still work. veyriteArmourAbilities must also be on.",
+                        "Also read on each client from its own config file (armour tooltip, JEI page).")
+                .define("veyriteFullSetPoisonImmunity", true);
+        b.pop();
         b.pop();
 
         b.comment("Patches for bugs in Oh My, Meteors! 1.5.0. Each one can be turned off on its own. The active ones are listed in the log at server start.")

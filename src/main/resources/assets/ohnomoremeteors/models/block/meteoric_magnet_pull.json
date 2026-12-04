@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "ohnomoremeteors:block/meteoric_magnet_top_pull",
+    "bottom": "ohnomoremeteors:block/meteoric_magnet_bottom",
+    "side": "ohnomoremeteors:block/meteoric_magnet_side",
+    "particle": "ohnomoremeteors:block/meteoric_magnet_side"
+  }
+}

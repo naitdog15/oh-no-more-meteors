@@ -47,6 +47,7 @@ public final class ModCreativeTabs {
                         output.accept(ModItems.CRACKED_TEKTITE_BRICKS.get());
                         output.accept(ModItems.CHISELED_TEKTITE.get());
                         output.accept(ModFrostery.FROSTERY_ITEM.get());
+                        output.accept(ModItems.METEORIC_MAGNET.get());
                         // Gear: everything registered after the blocks (ingots, nuggets, tools, armour), in order.
                         boolean gear = false;
                         for (RegistryObject<Item> entry : ModItems.ITEMS.getEntries()) {

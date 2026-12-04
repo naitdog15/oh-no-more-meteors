@@ -17,7 +17,15 @@
     "omm.MeteorThinTerrainMixin",
     "omm.MeteorFallParticlesMixin",
     "omm.BasicLaserIgnoresKittyMixin",
-    "omm.AdvancedLaserIgnoresKittyMixin"
+    "omm.AdvancedLaserIgnoresKittyMixin",
+    "ItemStackImprintFoilMixin",
+    "omm.MeteoricRockReheatMixin",
+    "BlockItemPlacedRockMixin",
+    "CraftingMenuImprintMixin",
+    "AbstractFurnaceImprintMixin",
+    "SmithingMenuImprintMixin",
+    "AnvilMenuMagnetismCapMixin",
+    "ItemStackGrindstoneImprintMixin"
   ],
   "client": [
     "client.MeteorRendererMixin",

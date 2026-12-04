@@ -17,7 +17,7 @@ import net.minecraftforge.registries.RegistryObject;
 import java.util.List;
 
 /**
- * Item registry: the two raw materials, a block item for each of the four blocks, and the gear of the three meteor
+ * Item registry: the raw materials, a block item for each block, and the gear of the four meteor
  * metals (ingots, nuggets, tools, armour). Meteoric gear uses Oh My Meteors' meteoric_alloy as its ingot, so only a
  * nugget is added for it. Cindrite items survive fire and lava like netherite.
  */
@@ -48,6 +48,9 @@ public final class ModItems {
             () -> new BlockItem(ModBlocks.VEYRITE.get(), new Item.Properties()));
     public static final RegistryObject<Item> RAW_VEYRITE_BLOCK = ITEMS.register("raw_veyrite_block",
             () -> new BlockItem(ModBlocks.RAW_VEYRITE_BLOCK.get(), new Item.Properties()));
+
+    public static final RegistryObject<Item> METEORIC_MAGNET = ITEMS.register("meteoric_magnet",
+            () -> new BlockItem(ModBlocks.METEORIC_MAGNET.get(), new Item.Properties()));
 
     // ---- Tektite set (Veyrite crater rock): keep BEFORE CINDRITE_INGOT, the creative tab lists everything from it onward as gear ----
     public static final RegistryObject<Item> TEKTITE = ITEMS.register("tektite",
@@ -82,9 +85,11 @@ public final class ModItems {
     // ---- Meteor metals: ingots and nuggets ----
     public static final RegistryObject<Item> CINDRITE_INGOT = simple("cindrite_ingot", true);
     public static final RegistryObject<Item> RIMERITE_INGOT = simple("rimerite_ingot", false);
+    public static final RegistryObject<Item> VEYRITE_INGOT = simple("veyrite_ingot", false);
     public static final RegistryObject<Item> METEORIC_ALLOY_NUGGET = simple("meteoric_alloy_nugget", false);
     public static final RegistryObject<Item> CINDRITE_NUGGET = simple("cindrite_nugget", true);
     public static final RegistryObject<Item> RIMERITE_NUGGET = simple("rimerite_nugget", false);
+    public static final RegistryObject<Item> VEYRITE_NUGGET = simple("veyrite_nugget", false);
 
     // ---- Tools (attack damage / speed offsets follow the vanilla neighbour tier) ----
     public static final RegistryObject<Item> METEORIC_SWORD = sword("meteoric", ModTiers.METEORIC, false);
@@ -105,10 +110,18 @@ public final class ModItems {
     public static final RegistryObject<Item> CINDRITE_SHOVEL = shovel("cindrite", ModTiers.CINDRITE, true);
     public static final RegistryObject<Item> CINDRITE_HOE = hoe("cindrite", ModTiers.CINDRITE, -2, -0.5F, true);
 
+    public static final RegistryObject<Item> VEYRITE_SWORD = sword("veyrite", ModTiers.VEYRITE, false);
+    public static final RegistryObject<Item> VEYRITE_PICKAXE = pickaxe("veyrite", ModTiers.VEYRITE, false);
+    // 5.75 + 3.0 + 1 = 9.75: above Cindrite (9.5), below netherite (10); 6.0 would give netherite parity.
+    public static final RegistryObject<Item> VEYRITE_AXE = axe("veyrite", ModTiers.VEYRITE, 5.75F, -3.0F, false);
+    public static final RegistryObject<Item> VEYRITE_SHOVEL = shovel("veyrite", ModTiers.VEYRITE, false);
+    public static final RegistryObject<Item> VEYRITE_HOE = hoe("veyrite", ModTiers.VEYRITE, -3, 0.0F, false);
+
     // ---- Armour ----
     public static final List<RegistryObject<Item>> METEORIC_ARMOR = armorSet(ModArmorMaterials.METEORIC);
     public static final List<RegistryObject<Item>> RIMERITE_ARMOR = armorSet(ModArmorMaterials.RIMERITE);
     public static final List<RegistryObject<Item>> CINDRITE_ARMOR = armorSet(ModArmorMaterials.CINDRITE);
+    public static final List<RegistryObject<Item>> VEYRITE_ARMOR = armorSet(ModArmorMaterials.VEYRITE);
 
     private static Item.Properties props(boolean fireResistant) {
         Item.Properties properties = new Item.Properties();

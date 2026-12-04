@@ -65,15 +65,20 @@ public final class MeteorArmorModels {
         BAKED.clear(); // entity models were (re)baked; drop cached armour models
     }
 
+    /** The baked worn model for this material and slot (legs use the inner layer). */
+    public static HumanoidModel<?> armorModel(ModArmorMaterials material, EquipmentSlot slot) {
+        ModelLayerLocation loc = slot == EquipmentSlot.LEGS ? INNER.get(material) : OUTER.get(material);
+        return BAKED.computeIfAbsent(loc,
+                l -> new HumanoidModel<>(Minecraft.getInstance().getEntityModels().bakeLayer(l)));
+    }
+
     /** Client extension for an armour item of this material. */
     public static IClientItemExtensions extensions(ModArmorMaterials material) {
         return new IClientItemExtensions() {
             @Override
             public HumanoidModel<?> getHumanoidArmorModel(LivingEntity entity, ItemStack stack, EquipmentSlot slot,
                                                           HumanoidModel<?> original) {
-                ModelLayerLocation loc = slot == EquipmentSlot.LEGS ? INNER.get(material) : OUTER.get(material);
-                return BAKED.computeIfAbsent(loc,
-                        l -> new HumanoidModel<>(Minecraft.getInstance().getEntityModels().bakeLayer(l)));
+                return armorModel(material, slot);
             }
         };
     }

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "ingredient": {
+    "item": "ohnomoremeteors:raw_veyrite"
+  },
+  "result": "ohnomoremeteors:veyrite_ingot",
+  "experience": 0.8,
+  "cookingtime": 100
+}

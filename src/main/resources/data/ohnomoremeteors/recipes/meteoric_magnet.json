@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "M": {
+      "tag": "forge:ingots/meteoric_alloy"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "L": {
+      "item": "minecraft:lodestone"
+    }
+  },
+  "pattern": [
+    "MRM",
+    "MLM",
+    "MRM"
+  ],
+  "result": {
+    "item": "ohnomoremeteors:meteoric_magnet"
+  }
+}

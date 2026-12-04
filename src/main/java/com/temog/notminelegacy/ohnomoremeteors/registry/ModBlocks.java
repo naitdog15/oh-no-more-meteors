@@ -136,6 +136,14 @@ public final class ModBlocks {
     public static final RegistryObject<Block> CHISELED_TEKTITE = BLOCKS.register("chiseled_tektite", () ->
             new Block(BlockBehaviour.Properties.copy(TEKTITE.get())));
 
+    /** Placed magnet (Off / Pull / Push): lodestone-hard, pickaxe. Behaviour in magnet.MeteoricMagnetBlock. */
+    public static final RegistryObject<Block> METEORIC_MAGNET = BLOCKS.register("meteoric_magnet", () ->
+            new com.temog.notminelegacy.ohnomoremeteors.magnet.MeteoricMagnetBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.METAL)
+                    .strength(3.5F)
+                    .requiresCorrectToolForDrops()
+                    .sound(SoundType.LODESTONE)));
+
     private ModBlocks() {
     }
 }

@@ -39,6 +39,14 @@ public final class ModParticles {
     public static final RegistryObject<SimpleParticleType> RIMERITE_BIG_PLUME = simple("rimerite_big_plume");
     public static final RegistryObject<SimpleParticleType> VEYRITE_BIG_SMOKE = simple("veyrite_big_smoke");
     public static final RegistryObject<SimpleParticleType> VEYRITE_BIG_PLUME = simple("veyrite_big_plume");
+    // Magnet pulse rings (2026-11-28): in = Pull (the ring contracts), out = Push (the ring expands).
+    // Command use: x speed = radius (0 -> 0.5), y speed > 0.5 = facing the camera instead of flat.
+    public static final RegistryObject<SimpleParticleType> MAGNET_PULSE_IN = simple("magnet_pulse_in");
+    public static final RegistryObject<SimpleParticleType> MAGNET_PULSE_OUT = simple("magnet_pulse_out");
+    // Veyrite tears (2026-11-28): drip from the blocks of a decaying zone (hang -> fall -> land), client spawned.
+    public static final RegistryObject<SimpleParticleType> VEYRITE_TEAR_HANG = simple("veyrite_tear_hang");
+    public static final RegistryObject<SimpleParticleType> VEYRITE_TEAR_FALL = simple("veyrite_tear_fall");
+    public static final RegistryObject<SimpleParticleType> VEYRITE_TEAR_LAND = simple("veyrite_tear_land");
 
     private ModParticles() {
     }

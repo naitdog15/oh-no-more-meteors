@@ -10,16 +10,18 @@ import net.minecraft.world.item.ArmorMaterial;
 import net.minecraft.world.item.crafting.Ingredient;
 
 /**
- * Armour materials of the three meteor metals. Worn textures are
+ * Armour materials of the four meteor metals. Worn textures are
  * assets/ohnomoremeteors/textures/models/armor/&lt;name&gt;_layer_1.png and _layer_2.png.
  * Stats: rimerite brittle (chainmail-like, low durability, ice set bonus), meteoric a little above iron
- * (much more durability), cindrite just under diamond (high toughness, fire set bonus).
+ * (much more durability), cindrite just under diamond (high toughness, fire set bonus), veyrite a little tougher
+ * than cindrite but less durable (radiation shell, see gear/VeyriteGear).
  */
 public enum ModArmorMaterials implements ArmorMaterial {
     // name, durability multiplier, helmet, chest, legs, boots, enchantability, sound, toughness, knockback, ingot tag
     METEORIC("meteoric", 25, 2, 6, 5, 2, 12, SoundEvents.ARMOR_EQUIP_IRON, 0.5F, 0.0F, "meteoric_alloy"),
     RIMERITE("rimerite", 12, 2, 5, 4, 1, 18, SoundEvents.ARMOR_EQUIP_CHAIN, 0.0F, 0.0F, "rimerite"),
-    CINDRITE("cindrite", 28, 3, 7, 6, 2, 10, SoundEvents.ARMOR_EQUIP_NETHERITE, 2.5F, 0.05F, "cindrite");
+    CINDRITE("cindrite", 28, 3, 7, 6, 2, 10, SoundEvents.ARMOR_EQUIP_NETHERITE, 2.5F, 0.05F, "cindrite"),
+    VEYRITE("veyrite", 22, 3, 7, 6, 3, 14, SoundEvents.ARMOR_EQUIP_IRON, 3.0F, 0.1F, "veyrite");
 
     private final String name;
     private final int durabilityMultiplier;
