@@ -3,12 +3,16 @@ package com.temog.notminelegacy.ohnomoremeteors.gametest;
 import com.temog.notminelegacy.ohnomoremeteors.Config;
 import com.temog.notminelegacy.ohnomoremeteors.OhNoMoreMeteors;
 import com.temog.notminelegacy.ohnomoremeteors.magnet.MagnetBlockTicker;
+import com.temog.notminelegacy.ohnomoremeteors.magnet.MagnetMeteorField;
+import com.temog.notminelegacy.ohnomoremeteors.magnet.MagnetMeteorSteering;
 import com.temog.notminelegacy.ohnomoremeteors.magnet.MagnetTargets;
 import com.temog.notminelegacy.ohnomoremeteors.magnet.MeteoricMagnetBlock;
 import com.temog.notminelegacy.ohnomoremeteors.magnet.MeteoricMagnetBlock.Mode;
 import com.temog.notminelegacy.ohnomoremeteors.magnet.MeteoricMagnetBlockEntity;
+import com.temog.notminelegacy.ohnomoremeteors.meteor.MeteorCommand;
 import com.temog.notminelegacy.ohnomoremeteors.registry.ModBlocks;
 import com.temog.notminelegacy.ohnomoremeteors.registry.ModItems;
+import me.emafire003.dev.ohmymeteors.entities.MeteorProjectileEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.AfterBatch;
@@ -66,6 +70,10 @@ public final class MagnetBlockTest {
     static final String BATCH_PLAYERS = "onmm_magnet_block_players";
     static final String BATCH_RANGE = "onmm_magnet_block_range";
     static final String BATCH_HOLD = "onmm_magnet_block_hold";
+    /** M19 - M21 each run alone: the meteor field is shared by the whole level, so side-by-side plots would claim each other's meteors. */
+    static final String BATCH_METEOR_CHARGE = "onmm_magnet_block_meteor_charge";
+    static final String BATCH_METEOR_PULL = "onmm_magnet_block_meteor_pull";
+    static final String BATCH_METEOR_PUSH = "onmm_magnet_block_meteor_push";
 
     private static final BlockPos MAG = new BlockPos(3, 2, 3);
     private static final Vec3 CENTRE = new Vec3(3.5D, 2.5D, 3.5D);
@@ -78,8 +86,35 @@ public final class MagnetBlockTest {
 
     // ---- batch hooks ----
 
+    /**
+     * The item and mob tests were laid out for a 4-block field: at the 8-block default a neighbouring plot's magnet
+     * reaches into the next plot and the fields cancel. Those batches run with 4 and restore the configured value.
+     */
+    static final double TEST_FIELD_RANGE = 4.0D;
+    private static double rangeBefore = -1.0D;
+
+    private static void testRange() {
+        if (rangeBefore < 0.0D) {
+            rangeBefore = Config.MAGNET_BLOCK_RANGE.get();
+        }
+        Config.MAGNET_BLOCK_RANGE.set(TEST_FIELD_RANGE);
+    }
+
+    private static void restoreRange() {
+        if (rangeBefore >= 0.0D) {
+            Config.MAGNET_BLOCK_RANGE.set(rangeBefore);
+            rangeBefore = -1.0D;
+        }
+    }
+
+    @BeforeBatch(batch = BATCH)
+    public static void beforeDefault(ServerLevel level) {
+        testRange();
+    }
+
     @BeforeBatch(batch = BATCH_PLAYERS)
     public static void playersOn(ServerLevel level) {
+        testRange();
         Config.MAGNET_BLOCK_AFFECTS_PLAYERS.set(true);
         Config.MAGNET_AFFECTS_PLAYERS.set(true);
         // The game-test server never reads server.properties, so its PvP flag is off unless set here.
@@ -92,33 +127,72 @@ public final class MagnetBlockTest {
         Config.MAGNET_BLOCK_AFFECTS_PLAYERS.set(false);
         Config.MAGNET_AFFECTS_PLAYERS.set(false);
         level.getServer().setPvpAllowed(pvpBefore);
+        restoreRange();
         sweep();
     }
 
     @BeforeBatch(batch = BATCH_RANGE)
     public static void smallRange(ServerLevel level) {
         Config.MAGNET_BLOCK_PLAYER_RANGE.set(8);
+        testRange();
     }
 
     @AfterBatch(batch = BATCH_RANGE)
     public static void defaultRange(ServerLevel level) {
         Config.MAGNET_BLOCK_PLAYER_RANGE.set(32);
+        restoreRange();
         sweep();
     }
 
     @BeforeBatch(batch = BATCH_HOLD)
     public static void shortHold(ServerLevel level) {
         Config.MAGNET_BLOCK_MOB_HOLD_TICKS.set(40);
+        testRange();
     }
 
     @AfterBatch(batch = BATCH_HOLD)
     public static void defaultHold(ServerLevel level) {
         Config.MAGNET_BLOCK_MOB_HOLD_TICKS.set(200);
+        restoreRange();
         sweep();
     }
 
     @AfterBatch(batch = BATCH)
     public static void afterDefault(ServerLevel level) {
+        restoreRange();
+        sweep();
+    }
+
+    @BeforeBatch(batch = BATCH_METEOR_CHARGE)
+    public static void beforeMeteorCharge(ServerLevel level) {
+        MagnetMeteorField.clear();
+    }
+
+    @AfterBatch(batch = BATCH_METEOR_CHARGE)
+    public static void afterMeteorCharge(ServerLevel level) {
+        MagnetMeteorField.clear();
+        sweep();
+    }
+
+    @BeforeBatch(batch = BATCH_METEOR_PULL)
+    public static void beforeMeteorPull(ServerLevel level) {
+        MagnetMeteorField.clear();
+    }
+
+    @AfterBatch(batch = BATCH_METEOR_PULL)
+    public static void afterMeteorPull(ServerLevel level) {
+        MagnetMeteorField.clear();
+        sweep();
+    }
+
+    @BeforeBatch(batch = BATCH_METEOR_PUSH)
+    public static void beforeMeteorPush(ServerLevel level) {
+        MagnetMeteorField.clear();
+    }
+
+    @AfterBatch(batch = BATCH_METEOR_PUSH)
+    public static void afterMeteorPush(ServerLevel level) {
+        MagnetMeteorField.clear();
         sweep();
     }
 
@@ -403,7 +477,7 @@ public final class MagnetBlockTest {
 
     // ---- M11 - M13b: living entities ----
 
-    /** M11: a husk in iron armour is pulled, a bare husk is not; an iron golem (metal mob, knockback resistance waived) is pulled too. */
+    /** M11: a husk in iron armour is pulled, a bare husk is not; an iron golem (metal mob, knockback resistance waived) is pulled too, each at least a block in 70 ticks. */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = 120, batch = BATCH)
     public static void magnetBlockMovesArmouredHusk(GameTestHelper h) {
         setup(h, Mode.PULL);
@@ -416,9 +490,9 @@ public final class MagnetBlockTest {
         double bareStart = horizontal(h, bare);
         double golemStart = horizontal(h, golem);
         finishAt(h, 70, p, () -> {
-            h.assertTrue(horizontal(h, armoured) < armouredStart - 0.15D, "the armoured husk did not move: " + armouredStart + " -> " + horizontal(h, armoured));
+            h.assertTrue(horizontal(h, armoured) < armouredStart - 1.0D, "the armoured husk did not move: " + armouredStart + " -> " + horizontal(h, armoured));
             h.assertTrue(Math.abs(horizontal(h, bare) - bareStart) < 0.02D, "the bare husk moved");
-            h.assertTrue(horizontal(h, golem) < golemStart - 0.15D, "the iron golem (a metal mob) was not pulled: " + golemStart + " -> " + horizontal(h, golem));
+            h.assertTrue(horizontal(h, golem) < golemStart - 1.0D, "the iron golem (a metal mob) was not pulled: " + golemStart + " -> " + horizontal(h, golem));
         });
     }
 
@@ -562,7 +636,10 @@ public final class MagnetBlockTest {
         h.runAtTickTime(70, () -> at70[0] = horizontal(h, husk));
         finishAt(h, 90, p, () -> {
             h.assertTrue(!entity(h).isReleased(husk.getId(), h.getLevel().getGameTime()), "still released at tick 90 (the second moving window is about ticks 60-100)");
-            h.assertTrue(horizontal(h, husk) < at70[0] - 0.03D, "the husk was not pulled again after the release");
+            // the stronger mob pull can bring the husk to the 1.5-block minimum distance before tick 70, where it cannot get closer
+            double now = horizontal(h, husk);
+            h.assertTrue(now < at70[0] - 0.03D || now <= 1.5D + 0.6D,
+                    "the husk was not pulled again after the release: " + at70[0] + " -> " + now);
         });
     }
 
@@ -847,6 +924,148 @@ public final class MagnetBlockTest {
         h.succeed();
     }
 
+    // ---- M19 - M21: meteor charge, Pull steering, Push rebound ----
+
+    /** Charges the magnet at {@link #MAG} at once (one update short of full, then one update). */
+    private static MeteoricMagnetBlockEntity charge(GameTestHelper h) {
+        MeteoricMagnetBlockEntity be = entity(h);
+        be.setChargeTicksForTest(Config.MAGNET_BLOCK_METEOR_CHARGE_TICKS.get() - 4);
+        MagnetBlockTicker.setServerBudgetLeft(Config.MAGNET_BLOCK_SERVER_BUDGET.get());
+        MagnetBlockTicker.runUpdate(h.getLevel(), h.absolutePos(MAG), be);
+        return be;
+    }
+
+    /** M19: the meteor charge fills up, survives a save/load, and a mode switch starts it again. */
+    @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = 100, batch = BATCH_METEOR_CHARGE)
+    public static void magnetBlockMeteorChargePersists(GameTestHelper h) {
+        setup(h, Mode.PULL);
+        GameTestSupport.TestPlayer p = watcher(h, "mbM19");
+        finishAt(h, 5, p, () -> {
+            ServerLevel level = h.getLevel();
+            BlockPos abs = h.absolutePos(MAG);
+            MeteoricMagnetBlockEntity be = charge(h);
+            h.assertTrue(be.isMeteorCharged(), "not charged: " + be.chargeTicks());
+            h.assertTrue(MagnetMeteorField.get(level, abs, level.getGameTime()) != null, "not in the meteor field");
+            CompoundTag tag = be.saveWithoutMetadata();
+            MeteoricMagnetBlockEntity copy = new MeteoricMagnetBlockEntity(abs, level.getBlockState(abs));
+            copy.load(tag);
+            h.assertTrue(copy.chargeTicks() == be.chargeTicks(), "charge lost on reload: " + copy.chargeTicks());
+            click(h, p.player(), InteractionHand.MAIN_HAND);
+            h.assertTrue(be.chargeTicks() == 0, "a mode switch kept the charge: " + be.chargeTicks());
+            h.assertTrue(MagnetMeteorField.get(level, abs, level.getGameTime()) == null, "still in the meteor field");
+        });
+    }
+
+    /** M20: a charged Pull magnet turns a meteor falling straight down 30 blocks away towards itself. */
+    @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = 100, batch = BATCH_METEOR_PULL)
+    public static void magnetBlockPullSteersMeteor(GameTestHelper h) {
+        setup(h, Mode.PULL);
+        GameTestSupport.TestPlayer p = watcher(h, "mbM20");
+        MeteoricMagnetBlockEntity be = charge(h);
+        Vec3 centre = h.absoluteVec(CENTRE);
+        MeteorProjectileEntity meteor = MeteorCommand.spawn(h.getLevel(), centre.add(30.0D, 0.0D, 0.0D), 3, 80, null, true);
+        h.assertTrue(meteor != null, "no meteor spawned");
+        finishAt(h, 12, p, () -> {
+            try {
+                Vec3 v = meteor.getDeltaMovement();
+                h.assertTrue(v.x < -0.02D, "not steered towards the magnet: " + v + meteorState(h, meteor));
+                h.assertTrue(meteor.getPersistentData().getByte(MagnetMeteorSteering.NBT_MODE) == 1, "no Pull choice stored");
+            } finally {
+                meteor.discard();
+                be.resetCharge();
+            }
+        });
+    }
+
+    /** M21: a charged Push magnet makes a meteor falling onto it rebound sideways instead of landing on it. */
+    @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = 200, batch = BATCH_METEOR_PUSH)
+    public static void magnetBlockPushReboundsMeteor(GameTestHelper h) {
+        setup(h, Mode.PUSH);
+        GameTestSupport.TestPlayer p = watcher(h, "mbM21");
+        MeteoricMagnetBlockEntity be = charge(h);
+        Vec3 centre = h.absoluteVec(CENTRE);
+        MeteorProjectileEntity meteor = MeteorCommand.spawn(h.getLevel(), centre, 3, 60, null, true);
+        h.assertTrue(meteor != null, "no meteor spawned");
+        boolean[] cleaned = {false};
+        h.onEachTick(() -> {
+            if (meteor.isRemoved() && meteor.getPersistentData().getInt(MagnetMeteorSteering.NBT_REBOUND) == 0 && !cleaned[0]) {
+                // landed (or gone) without a rebound: clean up and fail now, not at the timeout
+                cleaned[0] = true;
+                be.resetCharge();
+                logout(p);
+                h.fail("the meteor was removed without a rebound" + meteorState(h, meteor));
+            }
+            if (h.getTick() % 4 == 0 && !meteor.isRemoved()) {
+                MagnetBlockTicker.setServerBudgetLeft(Config.MAGNET_BLOCK_SERVER_BUDGET.get());
+                MagnetBlockTicker.runUpdate(h.getLevel(), h.absolutePos(MAG), be);
+            }
+        });
+        h.succeedWhen(() -> {
+            try {
+                h.assertTrue(meteor.getPersistentData().getInt(MagnetMeteorSteering.NBT_REBOUND) != 0, "no rebound yet");
+                h.assertTrue(speed(meteor) > 0.1D, "no sideways motion yet");
+                h.assertTrue(meteor.getY() < centre.y + 200.0D, "the meteor flew off upwards");
+            } catch (RuntimeException e) {
+                if (!cleaned[0] && h.getTick() >= 190) {
+                    cleaned[0] = true;
+                    meteor.discard();
+                    be.resetCharge();
+                    logout(p);
+                }
+                throw e;
+            }
+            meteor.discard();
+            be.resetCharge();
+            logout(p);
+        });
+    }
+
+    /** M21b: a meteor due to land 30 blocks from a charged Push magnet (inside the default 48 radius) comes down outside the radius. */
+    @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = 900, batch = BATCH_METEOR_PUSH)
+    public static void magnetBlockPushClearsWideRadius(GameTestHelper h) {
+        setup(h, Mode.PUSH);
+        GameTestSupport.TestPlayer p = watcher(h, "mbM21b");
+        MeteoricMagnetBlockEntity be = charge(h);
+        Vec3 centre = h.absoluteVec(CENTRE);
+        double radius = Config.MAGNET_BLOCK_PUSH_METEOR_RADIUS.get();
+        MeteorProjectileEntity meteor = MeteorCommand.spawn(h.getLevel(), centre.add(30.0D, 0.0D, 0.0D), 3, 100, null, true);
+        h.assertTrue(meteor != null, "no meteor spawned");
+        Vec3[] last = {meteor.position()};
+        double[] landedAt = {-1.0D};
+        boolean[] done = {false};
+        h.onEachTick(() -> {
+            if (done[0]) {
+                return;
+            }
+            if (!meteor.isRemoved()) {
+                last[0] = meteor.position();
+                if (h.getTick() % 4 == 0) {
+                    MagnetBlockTicker.setServerBudgetLeft(Config.MAGNET_BLOCK_SERVER_BUDGET.get());
+                    MagnetBlockTicker.runUpdate(h.getLevel(), h.absolutePos(MAG), be);
+                }
+            }
+            // about to land (or gone): measure where, and stop it before it cratered the test area.
+            // Past the rebound it is steered onto a stored aim outside the radius; once it is outside the radius and
+            // falling towards that aim, that is where it comes down (the far chunks may stop ticking it before it lands).
+            CompoundTag d = meteor.getPersistentData();
+            boolean outsideAndDown = d.getInt(MagnetMeteorSteering.NBT_REBOUND) != 0
+                    && Math.hypot(last[0].x - centre.x, last[0].z - centre.z) > radius
+                    && Math.hypot(d.getDouble(MagnetMeteorSteering.NBT_AIM_X) - centre.x, d.getDouble(MagnetMeteorSteering.NBT_AIM_Z) - centre.z) > radius;
+            if (meteor.isRemoved() || last[0].y - centre.y < 4.0D || outsideAndDown) {
+                done[0] = true;
+                landedAt[0] = Math.sqrt(Math.pow(last[0].x - centre.x, 2) + Math.pow(last[0].z - centre.z, 2));
+                meteor.discard();
+                be.resetCharge();
+                logout(p);
+            }
+        });
+        h.succeedWhen(() -> {
+            h.assertTrue(done[0], "the meteor has not come down yet" + (meteor.isRemoved() ? "" : meteorState(h, meteor)));
+            h.assertTrue(meteor.getPersistentData().getInt(MagnetMeteorSteering.NBT_REBOUND) != 0, "no rebound happened");
+            h.assertTrue(landedAt[0] > radius, String.format("came down %.1f blocks from the Push magnet, inside its %.0f radius", landedAt[0], radius));
+        });
+    }
+
     // ---- M17, M18: drop and recipe ----
 
     /** M17: breaking drops one plain magnet item (no NBT); a magnet always starts Off. */
@@ -976,6 +1195,14 @@ public final class MagnetBlockTest {
     }
 
     /** Runs {@code check} at the tick, logs the player out either way, then succeeds. */
+    /** Failure detail for the meteor tests: where the meteor is, how long it lived, its stored choice and the field. */
+    private static String meteorState(GameTestHelper h, MeteorProjectileEntity m) {
+        BlockPos mag = h.absolutePos(MAG);
+        return " [removed " + m.isRemoved() + " (" + m.getRemovalReason() + "), ticks " + m.tickCount + ", at " + m.position()
+                + ", magnet " + mag + ", nbt " + m.getPersistentData() + ", field "
+                + MagnetMeteorField.get(h.getLevel(), mag, h.getLevel().getGameTime()) + "]";
+    }
+
     private static void finishAt(GameTestHelper h, int tick, GameTestSupport.TestPlayer p, Runnable check) {
         h.runAtTickTime(tick, () -> {
             try {

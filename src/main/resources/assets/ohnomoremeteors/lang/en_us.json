@@ -178,5 +178,9 @@
   "block.ohnomoremeteors.meteoric_magnet": "Meteoric Magnet",
   "tooltip.ohnomoremeteors.meteoric_magnet": "Pulls or pushes nearby metal items and metal-clad mobs. Right-click with an empty hand to switch; a redstone signal turns it off",
   "message.ohnomoremeteors.meteoric_magnet.mode": "Magnet: %s",
-  "jei.ohnomoremeteors.info.meteoric_magnet": "A placed magnet for metal items and metal-clad mobs within %s blocks. Right-click with an empty hand: Off, Pull, Push. Any redstone signal turns it off. Pull gathers items around the block (hoppers beside or on top collect them) but never lifts them; Push pushes them away. Bosses, pets and mounts are never moved; players only when the server allows it."
+  "jei.ohnomoremeteors.info.meteoric_magnet": "A placed magnet for metal items and metal-clad mobs within %s blocks. Right-click with an empty hand: Off, Pull, Push. Any redstone signal turns it off. Pull gathers items around the block (hoppers beside or on top collect them) but never lifts them; Push pushes them away. Bosses, pets and mounts are never moved; players only when the server allows it.",
+  "subtitles.ohnomoremeteors.cindrite_quench": "Hot rock quenches",
+  "subtitles.ohnomoremeteors.cindrite_hiss": "Cindrite hisses",
+  "subtitles.ohnomoremeteors.cindrite_cool": "Cindrite cools and cracks",
+  "subtitles.ohnomoremeteors.rimerite_melt": "Rimerite melts"
 }

@@ -535,40 +535,120 @@
   },
   "komit_kitty.warning": {
     "sounds": [
-      {"name": "minecraft:block/bell/resonate", "pitch": 0.75, "attenuation_distance": 16}
+      {
+        "name": "ohnomoremeteors:entity/komit_kitty/warning_1",
+        "weight": 1,
+        "volume": 1.0,
+        "pitch": 1.0,
+        "stream": false,
+        "attenuation_distance": 16
+      }
     ],
     "subtitle": "subtitles.ohnomoremeteors.komit_kitty.warning"
   },
   "komit_kitty.arrival": {
     "sounds": [
-      {"name": "ohnomoremeteors:distant/veyrite/far/1", "pitch": 0.8, "attenuation_distance": 16},
-      {"name": "ohnomoremeteors:distant/veyrite/far/2", "pitch": 0.8, "attenuation_distance": 16},
-      {"name": "ohnomoremeteors:distant/veyrite/far/3", "pitch": 0.8, "attenuation_distance": 16}
+      {
+        "name": "ohnomoremeteors:entity/komit_kitty/arrival_1",
+        "weight": 1,
+        "volume": 1.0,
+        "pitch": 1.0,
+        "stream": false,
+        "attenuation_distance": 16
+      }
     ],
     "subtitle": "subtitles.ohnomoremeteors.komit_kitty.arrival"
   },
   "item.magnet.switch": {
     "sounds": [
-      {"name": "minecraft:block.copper.place", "type": "event"}
+      {
+        "name": "minecraft:block.copper.place",
+        "type": "event"
+      }
     ],
     "subtitle": "subtitles.ohnomoremeteors.magnet_switch"
   },
   "item.veyrite.resonance_hum": {
     "sounds": [
-      {"name": "minecraft:block.amethyst_block.resonate", "type": "event"}
+      {
+        "name": "minecraft:block.amethyst_block.resonate",
+        "type": "event"
+      }
     ],
     "subtitle": "subtitles.ohnomoremeteors.resonance_hum"
   },
   "block.veyrite.decay_collapse": {
     "sounds": [
-      {"name": "minecraft:block.glass.break", "type": "event"}
+      {
+        "name": "minecraft:block.glass.break",
+        "type": "event"
+      }
     ],
     "subtitle": "subtitles.ohnomoremeteors.decay_collapse"
   },
   "block.meteoric_rock.imprint": {
     "sounds": [
-      {"name": "minecraft:block.amethyst_block.chime", "type": "event"}
+      {
+        "name": "ohnomoremeteors:block/meteoric_rock/imprint_3",
+        "weight": 1,
+        "volume": 1.0,
+        "pitch": 1.0,
+        "stream": false,
+        "attenuation_distance": 16
+      }
     ],
     "subtitle": "subtitles.ohnomoremeteors.imprint"
+  },
+  "block.cindrite.quench": {
+    "sounds": [
+      {
+        "name": "ohnomoremeteors:block/cindrite/quench_1",
+        "weight": 1,
+        "volume": 1.0,
+        "pitch": 1.0,
+        "stream": false,
+        "attenuation_distance": 16
+      }
+    ],
+    "subtitle": "subtitles.ohnomoremeteors.cindrite_quench"
+  },
+  "block.cindrite.hiss": {
+    "sounds": [
+      {
+        "name": "ohnomoremeteors:block/cindrite/hiss_2",
+        "weight": 1,
+        "volume": 1.0,
+        "pitch": 1.0,
+        "stream": false,
+        "attenuation_distance": 16
+      }
+    ],
+    "subtitle": "subtitles.ohnomoremeteors.cindrite_hiss"
+  },
+  "block.cindrite.cool": {
+    "sounds": [
+      {
+        "name": "ohnomoremeteors:block/cindrite/cool_3",
+        "weight": 1,
+        "volume": 1.0,
+        "pitch": 1.0,
+        "stream": false,
+        "attenuation_distance": 16
+      }
+    ],
+    "subtitle": "subtitles.ohnomoremeteors.cindrite_cool"
+  },
+  "block.rimerite.melt": {
+    "sounds": [
+      {
+        "name": "ohnomoremeteors:block/rimerite/melt_1",
+        "weight": 1,
+        "volume": 1.0,
+        "pitch": 1.0,
+        "stream": false,
+        "attenuation_distance": 16
+      }
+    ],
+    "subtitle": "subtitles.ohnomoremeteors.rimerite_melt"
   }
 }

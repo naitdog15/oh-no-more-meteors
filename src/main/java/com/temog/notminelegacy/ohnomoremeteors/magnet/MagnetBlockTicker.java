@@ -3,7 +3,11 @@ package com.temog.notminelegacy.ohnomoremeteors.magnet;
 import com.temog.notminelegacy.ohnomoremeteors.Config;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.SectionPos;
+import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.util.AbortableIterationConsumer;
@@ -11,6 +15,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySelector;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.level.ClipContext;
@@ -107,16 +112,24 @@ public final class MagnetBlockTicker {
         be.lastMoved = 0;
         be.lastInspected = 0;
         be.lastMobsMoved = 0;
-        if (!Config.MAGNETISM_ENABLED.get() || !Config.MAGNET_BLOCK_ENABLED.get() || serverBudgetLeft <= 0) {
+        if (!Config.MAGNETISM_ENABLED.get() || !Config.MAGNET_BLOCK_ENABLED.get()) {
             return;
         }
         MagnetMode mode = state.getValue(MeteoricMagnetBlock.MODE).magnet();
         if (mode == MagnetMode.OFF || state.getValue(MeteoricMagnetBlock.POWERED)) {
             return;
         }
+        if (serverBudgetLeft <= 0 && !needsMeteorCharge(level, pos, be, now)) {
+            return; // budget spent and nothing for the meteor charge to do: no player search
+        }
         Vec3 centre = Vec3.atCenterOf(pos);
         if (level.getNearestPlayer(centre.x, centre.y, centre.z, Config.MAGNET_BLOCK_PLAYER_RANGE.get(),
                 EntitySelector.NO_SPECTATORS.and(Entity::isAlive)) == null) {
+            return; // no player near: the meteor charge pauses (it is not reset)
+        }
+        // the meteor charge costs no budget, so a starved budget never freezes it
+        tickMeteorCharge(level, pos, be, mode, now);
+        if (serverBudgetLeft <= 0) {
             return;
         }
         serverBudgetLeft--; // every update costs at least 1, so many idle magnets still run out
@@ -125,6 +138,51 @@ public final class MagnetBlockTicker {
         moveItems(level, pos, be, centre, range, field, now);
         if (serverBudgetLeft > 0 && (Config.MAGNET_BLOCK_AFFECTS_MOBS.get() || Config.MAGNET_BLOCK_AFFECTS_PLAYERS.get())) {
             moveLiving(level, pos, be, centre, range, field, now);
+        }
+    }
+
+    // ---- meteor charge ----
+
+    /** True while the block is still charging, or charged with its meteor field entry due for a refresh. */
+    private static boolean needsMeteorCharge(ServerLevel level, BlockPos pos, MeteoricMagnetBlockEntity be, long now) {
+        if (!Config.MAGNET_BLOCK_METEOR_ENABLED.get()) {
+            return false;
+        }
+        return !be.isMeteorCharged() || MagnetMeteorField.get(level, pos, now + MagnetMeteorField.EXPIRY_TICKS / 2) == null;
+    }
+
+    /** One update's worth (4 ticks) of meteor charge; a charged block refreshes its entry in the meteor field. */
+    static void tickMeteorCharge(ServerLevel level, BlockPos pos, MeteoricMagnetBlockEntity be, MagnetMode mode, long now) {
+        if (!Config.MAGNET_BLOCK_METEOR_ENABLED.get()) {
+            return;
+        }
+        int max = Config.MAGNET_BLOCK_METEOR_CHARGE_TICKS.get();
+        if (be.chargeTicks < max) {
+            int before = be.chargeTicks;
+            be.chargeTicks = Math.min(max, be.chargeTicks + 4);
+            // saved every 80 ticks and on reaching full charge, not on every update (no chunk dirtying each tick)
+            if (be.chargeTicks >= max || before / 80 != be.chargeTicks / 80) {
+                be.setChanged();
+            }
+            if (be.chargeTicks < max) {
+                return;
+            }
+            // just charged: a one-off sound and burst, so the end of the long charge-up is noticed
+            Vec3 c = Vec3.atCenterOf(pos);
+            level.sendParticles(mode == MagnetMode.PULL ? ParticleTypes.ELECTRIC_SPARK : ParticleTypes.END_ROD,
+                    c.x, c.y + 0.6D, c.z, 40, 0.6D, 0.6D, 0.6D, 0.1D);
+            level.playSound(null, pos, SoundEvents.BEACON_ACTIVATE, SoundSource.BLOCKS, 1.0F, mode == MagnetMode.PULL ? 1.4F : 0.8F);
+        }
+        MagnetMeteorField.put(level, pos, mode, now);
+        if (now - be.lastChargeCue >= 40L) {
+            be.lastChargeCue = now;
+            Vec3 c = Vec3.atCenterOf(pos);
+            ParticleOptions particle = mode == MagnetMode.PULL ? ParticleTypes.ELECTRIC_SPARK : ParticleTypes.END_ROD;
+            for (int i = 0; i < 12; i++) {
+                double a = i * (Math.PI * 2.0D / 12.0D);
+                level.sendParticles(particle, c.x + Math.cos(a) * 0.9D, c.y + 0.6D, c.z + Math.sin(a) * 0.9D,
+                        1, 0.0D, 0.05D, 0.0D, 0.01D);
+            }
         }
     }
 
@@ -496,14 +554,21 @@ public final class MagnetBlockTicker {
             double dx = centre.x - target.getX();
             double dz = centre.z - target.getZ();
             double h = Math.sqrt(dx * dx + dz * dz);
-            if (h < 1.0E-3D || (pull && h <= MagnetTicker.MOB_MIN_DISTANCE)) {
+            if (h < 1.0E-3D) {
+                continue;
+            }
+            if (pull && h <= MagnetTicker.MOB_MIN_DISTANCE) {
+                if (be.holdStart.containsKey(id)) {
+                    hold(be, id, now, holdTicks); // pinned against the magnet still counts as held
+                }
                 continue;
             }
             double weight = MagnetTargets.weight(target);
             // a metal mob (iron golem, tag ohnomoremeteors:metallic) is what a magnet moves: its knockback resistance is waived
             double resist = target.getType().is(MagnetTargets.METALLIC_ENTITIES) ? 0.0D
                     : Mth.clamp(target.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE), 0.0D, 1.0D);
-            double push = MagnetTicker.FIELD_ACCEL * Math.abs(field) * weight * (1.0D - resist) * Math.signum(field);
+            double share = weight * (1.0D - resist);
+            double push = MagnetTicker.MOB_FIELD_ACCEL * Math.abs(field) * share * Math.signum(field);
             if (Math.abs(push) < 1.0E-6D) {
                 continue;
             }
@@ -511,25 +576,26 @@ public final class MagnetBlockTicker {
                 continue;
             }
             Vec3 velocity = target.getDeltaMovement();
-            Vec3 next = MagnetTicker.clampHorizontal(velocity, velocity.add(dx / h * push, 0.0D, dz / h * push), MagnetTicker.FIELD_MAX_SPEED);
-            if (hazardAhead(level, target, next)) {
+            Vec3 next = null;
+            // a fast mob looks further ahead: near a hazard it is eased towards it at a lower speed instead of not at all
+            for (double scale = 1.0D; scale >= 0.25D && next == null; scale *= 0.5D) {
+                Vec3 tried = MagnetTicker.clampHorizontal(velocity, velocity.add(dx / h * push * scale, 0.0D, dz / h * push * scale),
+                        MagnetTicker.MOB_FIELD_MAX_SPEED * scale);
+                if (!hazardAhead(level, target, tried)) {
+                    next = tried;
+                }
+            }
+            if (next == null) {
                 continue;
             }
             target.setDeltaMovement(next);
             target.hurtMarked = true;
+            if (share >= MagnetTicker.MOB_STOP_PATH_SHARE && target instanceof Mob mob) {
+                mob.getNavigation().stop(); // a heavily armoured mob cannot walk against the field; it picks a new path later
+            }
             moved++;
             serverBudgetLeft--;
-            long first = be.holdStart.getOrDefault(id, Long.MIN_VALUE);
-            if (first == Long.MIN_VALUE) {
-                first = now;
-                be.holdStart.put(id, now);
-            }
-            be.holdLast.put(id, now);
-            if (now - first >= holdTicks) {
-                be.releasedUntil.put(id, now + Math.max(1L, holdTicks / 2L));
-                be.holdStart.remove(id);
-                be.holdLast.remove(id);
-            }
+            hold(be, id, now, holdTicks);
         }
         if (be.releasedUntil.size() > HOLD_MAP_MAX) {
             be.releasedUntil.int2LongEntrySet().removeIf(e -> e.getLongValue() <= now);
@@ -538,6 +604,21 @@ public final class MagnetBlockTicker {
             }
         }
         be.lastMobsMoved = moved;
+    }
+
+    /** Counts this update towards the mob's hold time; once held long enough it is released for half as long. */
+    private static void hold(MeteoricMagnetBlockEntity be, int id, long now, long holdTicks) {
+        long first = be.holdStart.getOrDefault(id, Long.MIN_VALUE);
+        if (first == Long.MIN_VALUE) {
+            first = now;
+            be.holdStart.put(id, now);
+        }
+        be.holdLast.put(id, now);
+        if (now - first >= holdTicks) {
+            be.releasedUntil.put(id, now + Math.max(1L, holdTicks / 2L));
+            be.holdStart.remove(id);
+            be.holdLast.remove(id);
+        }
     }
 
     /** Drops the hold entries of mobs not moved for {@code gap} ticks (they were free that long). */

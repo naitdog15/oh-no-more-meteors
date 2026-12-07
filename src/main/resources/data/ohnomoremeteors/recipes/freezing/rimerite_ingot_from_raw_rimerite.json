@@ -1,0 +1,11 @@
+{
+  "type": "ohnomoremeteors:freezing",
+  "ingredient": {
+    "tag": "forge:raw_materials/rimerite"
+  },
+  "result": {
+    "item": "ohnomoremeteors:rimerite_ingot"
+  },
+  "experience": 1.0,
+  "cookingtime": 200
+}

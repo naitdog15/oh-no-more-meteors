@@ -1,18 +1,23 @@
 package com.temog.notminelegacy.ohnomoremeteors.magnet;
 
+import com.temog.notminelegacy.ohnomoremeteors.Config;
 import com.temog.notminelegacy.ohnomoremeteors.registry.ModFrostery;
 import it.unimi.dsi.fastutil.ints.Int2LongOpenHashMap;
 import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * The Meteoric Magnet's block entity. It saves nothing: the mode and the redstone state live in the block state, and
- * everything here is a transient cache (line-of-sight results, how long a mob has been held, the last switch time).
- * Server only, cleared when the block is removed or its chunk unloads.
+ * The Meteoric Magnet's block entity. The mode and the redstone state live in the block state. The only saved value is
+ * the meteor charge (ticks of continuous Pull or Push, see {@link MagnetMeteorField}), so it survives a chunk reload;
+ * it is server only and never sent to clients. Everything else is a transient cache (line-of-sight results, how long
+ * a mob has been held, the last switch time), cleared when the block is removed or its chunk unloads.
  */
 public class MeteoricMagnetBlockEntity extends BlockEntity {
+
+    static final String NBT_CHARGE = "onmm_magnet_charge";
 
     /** Fixed per position: spreads the 4-tick updates of many magnets over the 4 phases. */
     final int phase;
@@ -36,6 +41,10 @@ public class MeteoricMagnetBlockEntity extends BlockEntity {
     final Int2LongOpenHashMap holdLast = new Int2LongOpenHashMap();
     /** Mob entity id -> game time until which it is left alone. */
     final Int2LongOpenHashMap releasedUntil = new Int2LongOpenHashMap();
+    /** Ticks of continuous Pull or Push (saved). */
+    int chargeTicks;
+    /** Game time of the last charged particle cue (transient). */
+    long lastChargeCue = Long.MIN_VALUE / 2;
 
     public MeteoricMagnetBlockEntity(BlockPos pos, BlockState state) {
         super(ModFrostery.METEORIC_MAGNET_BLOCK_ENTITY.get(), pos, state);
@@ -82,6 +91,45 @@ public class MeteoricMagnetBlockEntity extends BlockEntity {
         return releasedUntil.getOrDefault(entityId, Long.MIN_VALUE) > now;
     }
 
+    public int chargeTicks() {
+        return chargeTicks;
+    }
+
+    /** True once the block has been on long enough to affect meteors. */
+    public boolean isMeteorCharged() {
+        return chargeTicks >= Config.MAGNET_BLOCK_METEOR_CHARGE_TICKS.get();
+    }
+
+    /** Gametests only. */
+    public void setChargeTicksForTest(int ticks) {
+        chargeTicks = Math.max(0, ticks);
+    }
+
+    /** Starts the charge count again (mode switch, redstone signal) and drops the block from the meteor field. */
+    public void resetCharge() {
+        if (chargeTicks != 0) {
+            chargeTicks = 0;
+            setChanged();
+        }
+        if (level != null) {
+            MagnetMeteorField.remove(level, worldPosition);
+        }
+    }
+
+    @Override
+    protected void saveAdditional(CompoundTag tag) {
+        super.saveAdditional(tag);
+        if (chargeTicks > 0) {
+            tag.putInt(NBT_CHARGE, chargeTicks);
+        }
+    }
+
+    @Override
+    public void load(CompoundTag tag) {
+        super.load(tag);
+        chargeTicks = Math.max(0, tag.getInt(NBT_CHARGE));
+    }
+
     void clearCaches() {
         losCache.clear();
         holdStart.clear();
@@ -94,12 +142,18 @@ public class MeteoricMagnetBlockEntity extends BlockEntity {
     @Override
     public void setRemoved() {
         clearCaches();
+        if (level != null) {
+            MagnetMeteorField.remove(level, worldPosition);
+        }
         super.setRemoved();
     }
 
     @Override
     public void onChunkUnloaded() {
         clearCaches();
+        if (level != null) {
+            MagnetMeteorField.remove(level, worldPosition);
+        }
         super.onChunkUnloaded();
     }
 }

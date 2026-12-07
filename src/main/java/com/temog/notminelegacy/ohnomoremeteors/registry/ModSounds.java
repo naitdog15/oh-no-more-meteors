@@ -28,6 +28,12 @@ public final class ModSounds {
     public static final RegistryObject<SoundEvent> CINDRITE_HIT = register("block.cindrite.hit");
     public static final RegistryObject<SoundEvent> CINDRITE_FALL = register("block.cindrite.fall");
 
+    // ---- Thermal transitions (CB-2 custom audio) ----
+    public static final RegistryObject<SoundEvent> CINDRITE_QUENCH = register("block.cindrite.quench");
+    public static final RegistryObject<SoundEvent> CINDRITE_HISS = register("block.cindrite.hiss");
+    public static final RegistryObject<SoundEvent> CINDRITE_COOL = register("block.cindrite.cool");
+    public static final RegistryObject<SoundEvent> RIMERITE_MELT = register("block.rimerite.melt");
+
     // ---- Rimerite (also used by the raw Rimerite block) ----
     public static final RegistryObject<SoundEvent> RIMERITE_BREAK = register("block.rimerite.break");
     public static final RegistryObject<SoundEvent> RIMERITE_STEP = register("block.rimerite.step");
@@ -65,7 +71,7 @@ public final class ModSounds {
     public static final RegistryObject<SoundEvent> DISTANT_RIMERITE_FAR = register("distant.rimerite.far");
     public static final RegistryObject<SoundEvent> DISTANT_RIMERITE_VERY_FAR = register("distant.rimerite.very_far");
     public static final RegistryObject<SoundEvent> DISTANT_VEYRITE_FAR = register("distant.veyrite.far");
-    // ---- Komit Kitty shower broadcasts (2026-11-21). PLACEHOLDER takes: vanilla bell resonance and the Veyrite distant crash.
+    // ---- Komit Kitty shower broadcasts: original siren-meow warning and arrival wail (the wail repeats at the first landing). ----
     public static final RegistryObject<SoundEvent> KOMIT_KITTY_WARNING = register("komit_kitty.warning");
     public static final RegistryObject<SoundEvent> KOMIT_KITTY_ARRIVAL = register("komit_kitty.arrival");
     public static final RegistryObject<SoundEvent> DISTANT_VEYRITE_VERY_FAR = register("distant.veyrite.very_far");
@@ -74,7 +80,7 @@ public final class ModSounds {
     // ---- Veyrite Decay Resonance (2026-11-28). PLACEHOLDER takes: point at the vanilla amethyst resonate and glass break events. ----
     public static final RegistryObject<SoundEvent> VEYRITE_RESONANCE_HUM = register("item.veyrite.resonance_hum");
     public static final RegistryObject<SoundEvent> VEYRITE_DECAY_COLLAPSE = register("block.veyrite.decay_collapse");
-    // ---- Meteoric imprint on hot rock (2026-11-28). PLACEHOLDER take: points at the vanilla amethyst chime event. ----
+    // ---- Meteoric imprint on hot rock: an original struck-metal take. ----
     public static final RegistryObject<SoundEvent> METEORIC_ROCK_IMPRINT = register("block.meteoric_rock.imprint");
 
     // ---- Sound types handed to BlockBehaviour.Properties#sound ----

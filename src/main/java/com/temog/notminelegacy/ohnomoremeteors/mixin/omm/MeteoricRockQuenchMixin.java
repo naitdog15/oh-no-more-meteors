@@ -8,7 +8,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
+import com.temog.notminelegacy.ohnomoremeteors.registry.ModSounds;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.level.Level;
@@ -92,9 +92,9 @@ public abstract class MeteoricRockQuenchMixin {
             // Straight to normal. This re-enters onPlace, which finds NORMAL and stops.
             level.setBlockAndUpdate(pos, current.setValue(MeteoricRockBlock.ROCK_TEMPERATURE, RockTemperature.NORMAL));
 
-            // Placeholder hiss (vanilla fire-extinguish sound) and steam; real sound pass comes later.
-            serverLevel.playSound(null, pos, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.5F,
-                    2.2F + (level.getRandom().nextFloat() - level.getRandom().nextFloat()) * 0.8F);
+            // Shared hot-rock quench audio and the existing steam particles.
+            serverLevel.playSound(null, pos, ModSounds.CINDRITE_QUENCH.get(), SoundSource.BLOCKS, 0.5F,
+                    1.0F + (level.getRandom().nextFloat() - level.getRandom().nextFloat()) * 0.08F);
             serverLevel.sendParticles(ParticleTypes.LARGE_SMOKE,
                     pos.getX() + 0.5D, pos.getY() + 0.9D, pos.getZ() + 0.5D, 6, 0.3D, 0.2D, 0.3D, 0.02D);
             serverLevel.sendParticles(ParticleTypes.CLOUD,

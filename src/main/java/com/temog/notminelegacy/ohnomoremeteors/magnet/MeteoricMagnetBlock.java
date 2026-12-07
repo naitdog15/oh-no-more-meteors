@@ -10,6 +10,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
@@ -132,6 +133,14 @@ public class MeteoricMagnetBlock extends BaseEntityBlock {
     }
 
     @Override
+    public void setPlacedBy(Level level, BlockPos pos, BlockState state, @Nullable LivingEntity placer, ItemStack stack) {
+        super.setPlacedBy(level, pos, state, placer, stack);
+        if (!level.isClientSide && level.getBlockEntity(pos) instanceof MeteoricMagnetBlockEntity magnet) {
+            magnet.resetCharge(); // a copied block (item with block entity data) starts uncharged
+        }
+    }
+
+    @Override
     public void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, BlockPos fromPos, boolean moving) {
         syncPowered(state, level, pos);
     }
@@ -142,6 +151,9 @@ public class MeteoricMagnetBlock extends BaseEntityBlock {
         }
         boolean signal = level.hasNeighborSignal(pos);
         if (state.getValue(POWERED) != signal) {
+            if (signal && level.getBlockEntity(pos) instanceof MeteoricMagnetBlockEntity magnet) {
+                magnet.resetCharge(); // a redstone signal stops the field: the meteor charge starts again
+            }
             level.setBlock(pos, state.setValue(POWERED, signal), Block.UPDATE_CLIENTS);
         }
     }
@@ -164,6 +176,7 @@ public class MeteoricMagnetBlock extends BaseEntityBlock {
         }
         magnet.lastSwitchTick = now;
         Mode next = state.getValue(MODE).next();
+        magnet.resetCharge(); // every mode change starts the meteor charge again
         level.setBlock(pos, state.setValue(MODE, next), Block.UPDATE_ALL);
         level.blockEvent(pos, this, EVENT_SWITCH, next.magnet().id());
         if (player instanceof ServerPlayer serverPlayer) {
@@ -189,9 +202,9 @@ public class MeteoricMagnetBlock extends BaseEntityBlock {
         tooltip.add(Component.translatable("tooltip.ohnomoremeteors.meteoric_magnet").withStyle(ChatFormatting.GRAY));
     }
 
-    /** The configured field radius (never more than the armour field's longest range). */
+    /** The configured field radius (its own limit, independent of the armour field). */
     public static double effectiveRange() {
-        return Math.min(Config.MAGNET_BLOCK_RANGE.get(), Config.MAGNET_ARMOUR_MAX_RANGE.get());
+        return Config.MAGNET_BLOCK_RANGE.get();
     }
 
     /** The configured field size (never more than the armour field cap). */

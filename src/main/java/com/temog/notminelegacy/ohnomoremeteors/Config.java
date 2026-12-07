@@ -232,6 +232,13 @@ public final class Config {
     public static final ForgeConfigSpec.IntValue MAGNET_BLOCK_PLAYER_RANGE;
     public static final ForgeConfigSpec.IntValue MAGNET_BLOCK_SERVER_BUDGET;
     public static final ForgeConfigSpec.IntValue MAGNET_BLOCK_MOB_HOLD_TICKS;
+    public static final ForgeConfigSpec.BooleanValue MAGNET_BLOCK_METEOR_ENABLED;
+    public static final ForgeConfigSpec.IntValue MAGNET_BLOCK_METEOR_CHARGE_TICKS;
+    public static final ForgeConfigSpec.IntValue MAGNET_BLOCK_PULL_METEOR_RANGE;
+    public static final ForgeConfigSpec.DoubleValue MAGNET_BLOCK_PULL_METEOR_RATE;
+    public static final ForgeConfigSpec.IntValue MAGNET_BLOCK_PULL_METEOR_ACCURACY;
+    public static final ForgeConfigSpec.IntValue MAGNET_BLOCK_PULL_METEOR_MIN_GAP;
+    public static final ForgeConfigSpec.IntValue MAGNET_BLOCK_PUSH_METEOR_RADIUS;
     public static final ForgeConfigSpec.BooleanValue VEYRITE_TOOL_ABILITIES;
     public static final ForgeConfigSpec.IntValue DECAY_MAX_BLOCKS;
     public static final ForgeConfigSpec.IntValue DECAY_BASE_TICKS;
@@ -294,6 +301,7 @@ public final class Config {
     public static final ForgeConfigSpec.IntValue KITTY_EARLY_WARNING_TICKS;
     public static final ForgeConfigSpec.BooleanValue KITTY_BROADCAST_SOUNDS;
     public static final ForgeConfigSpec.DoubleValue KITTY_BROADCAST_VOLUME;
+    public static final ForgeConfigSpec.DoubleValue KITTY_EARLY_WARNING_VOLUME;
     public static final ForgeConfigSpec.BooleanValue KITTY_SKY_SHIFT;
     public static final ForgeConfigSpec.BooleanValue SKY_GLOW_ENABLED;
     public static final ForgeConfigSpec.BooleanValue SKY_GLOW_REPLACE_OMM;
@@ -790,8 +798,8 @@ public final class Config {
         b.comment("The Meteoric Magnet block (placed; Off / Pull / Push by right-click, off with a redstone signal).").push("block");
         MAGNET_BLOCK_ENABLED = b.comment("The Meteoric Magnet block works (it also needs magnetismEnabled).")
                 .define("magnetBlockEnabled", true);
-        MAGNET_BLOCK_RANGE = b.comment("Blocks: field radius of the Meteoric Magnet block. Never more than magnetArmourMaxRange (checked when read).")
-                .defineInRange("magnetBlockRange", 4.0D, 1.0D, 8.0D);
+        MAGNET_BLOCK_RANGE = b.comment("Blocks: field radius of the Meteoric Magnet block. Larger than the armour field on purpose: the block is a fixed installation.")
+                .defineInRange("magnetBlockRange", 8.0D, 1.0D, 16.0D);
         MAGNET_BLOCK_STRENGTH = b.comment("Field size of the block (1.0 = one Meteoric armour piece). Never more than magnetArmourFieldCap (checked when read).")
                 .defineInRange("magnetBlockStrength", 1.0D, 0.25D, 2.0D);
         MAGNET_BLOCK_AFFECTS_MOBS = b.comment("The block moves metal-clad mobs (it also needs magnetAffectsMobs). Bosses, pets and mounts are never moved.")
@@ -804,6 +812,22 @@ public final class Config {
                 .defineInRange("magnetBlockServerBudget", 256, 16, 4096);
         MAGNET_BLOCK_MOB_HOLD_TICKS = b.comment("A mob moved continuously by a block for about this many ticks is left alone for half as long (no pinning).")
                 .defineInRange("magnetBlockMobHoldTicks", 200, 20, 6000);
+        MAGNET_BLOCK_METEOR_ENABLED = b.comment("A block left on (Pull or Push, no redstone signal) for magnetBlockMeteorChargeTicks charges up and bends meteor paths:",
+                        "Pull draws more meteors and steers them onto itself, Push makes meteors about to land nearby rebound softly and land further out.")
+                .define("magnetBlockMeteorEnabled", true);
+        MAGNET_BLOCK_METEOR_CHARGE_TICKS = b.comment("Ticks of continuous Pull or Push (no redstone signal, a player within magnetBlockPlayerRange) before the block affects meteors.",
+                        "Switching the mode, a redstone signal or breaking the block starts the count again. 6000 = 5 minutes.")
+                .defineInRange("magnetBlockMeteorChargeTicks", 6000, 200, 72000);
+        MAGNET_BLOCK_PULL_METEOR_RANGE = b.comment("Blocks: horizontal radius in which a charged Pull block steers falling meteors onto itself.")
+                .defineInRange("magnetBlockPullMeteorRange", 96, 16, 192);
+        MAGNET_BLOCK_PULL_METEOR_RATE = b.comment("Extra meteor rolls per tick for each charged Pull block, at Oh My Meteors' own spawn chance (1.0 = about twice the meteors nearby, 0 = none).")
+                .defineInRange("magnetBlockPullMeteorRate", 1.0D, 0.0D, 4.0D);
+        MAGNET_BLOCK_PULL_METEOR_ACCURACY = b.comment("Blocks: meteors steered by a charged Pull block land within this distance of it.")
+                .defineInRange("magnetBlockPullMeteorAccuracy", 6, 1, 16);
+        MAGNET_BLOCK_PULL_METEOR_MIN_GAP = b.comment("Ticks: fewest ticks between two extra meteors called down by the same Pull block.")
+                .defineInRange("magnetBlockPullMeteorMinGap", 600, 20, 72000);
+        MAGNET_BLOCK_PUSH_METEOR_RADIUS = b.comment("Blocks: a meteor about to land within this distance of a charged Push block rebounds softly and lands outside it.")
+                .defineInRange("magnetBlockPushMeteorRadius", 48, 8, 128);
         b.pop();
         b.pop();
 
@@ -933,15 +957,18 @@ public final class Config {
                 .defineInRange("warningTicks", 200, 0, 1200);
         KITTY_BROADCAST_SOUNDS = b.comment("Players near the shower hear the warning sound at the early warning and a different arrival sound at the final warning, from the shower's direction.")
                 .define("broadcastSounds", true);
-        KITTY_BROADCAST_VOLUME = b.comment("Volume of the warning and arrival sounds (0.0 - 1.0).")
+        KITTY_BROADCAST_VOLUME = b.comment("Volume of the incoming (final warning) and landing sounds (0.0 - 1.0).")
                 .defineInRange("broadcastVolume", 1.0D, 0.0D, 1.0D);
+        KITTY_EARLY_WARNING_VOLUME = b.comment("Volume of the first (early) warning sound (0.0 - 1.0). Kept low: it is a distant heads-up.")
+                .defineInRange("earlyWarningVolume", 0.35D, 0.0D, 1.0D);
         KITTY_SKY_SHIFT = b.comment("The sky (and fog) of players near the shower shifts colour gradually from the early warning, is at full strength from the final warning, and fades back when the shower is over.",
                         "Its colour is the KOMIT_KITTY entry of [skyGlow] colours.")
                 .define("skyShift", true);
         KITTY_SKY_STRENGTH = b.comment("How far the sky shifts toward the tint at full strength (0 = not at all, 1 = fully). Kept slight by default.")
                 .defineInRange("skyStrength", 0.35D, 0.0D, 1.0D);
-        KITTY_MESSAGE_RADIUS = b.comment("Players within this many blocks (horizontal) of the shower centre get the warning and end messages.")
-                .defineInRange("messageRadius", 256, 16, 4096);
+        KITTY_MESSAGE_RADIUS = b.comment("Chunks: players in the shower's dimension whose chunk is within this many chunks of the shower centre's chunk",
+                        "(square radius, like view distance) hear the warning sounds and get the warning and end messages.")
+                .defineInRange("warningChunkRadius", 16, 1, 256);
         KITTY_ANNOUNCE_END = b.comment("Send a short 'the shower is over' chat message with the shot and landed counts.")
                 .define("announceEnd", true);
         KITTY_MIN_COUNT = b.comment("Fewest kitties in one shower. If higher than maxKitties the two are swapped.")

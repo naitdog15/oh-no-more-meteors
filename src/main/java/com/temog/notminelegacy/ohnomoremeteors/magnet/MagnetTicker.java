@@ -60,6 +60,13 @@ public final class MagnetTicker {
     private static final double PULL_RELEASE_DISTANCE = 0.75D;
     /** The armour field never pulls a mob closer than this (blocks, horizontal). */
     static final double MOB_MIN_DISTANCE = 1.5D;
+    /** Speed a magnet block adds to a mob per update (every 4 ticks) per field unit, times its weight: strong
+     *  enough to beat ground drag and a walking mob's own steps. */
+    static final double MOB_FIELD_ACCEL = 0.18D;
+    /** Highest horizontal speed a magnet block gives a mob. */
+    static final double MOB_FIELD_MAX_SPEED = 0.3D;
+    /** A mob moved at least this hard (weight times one minus knockback resistance) drops its current path. */
+    static final double MOB_STOP_PATH_SHARE = 0.5D;
     public static final int MAX_MOBS_PER_UPDATE = 8;
     /** Items a player threw are left alone for this many ticks of item age (no pulling back what you just dropped). */
     private static final int OWN_THROW_GRACE_TICKS = 40;

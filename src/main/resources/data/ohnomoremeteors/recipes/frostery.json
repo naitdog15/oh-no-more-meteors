@@ -2,20 +2,17 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "P": {
-      "item": "minecraft:packed_ice"
-    },
     "R": {
-      "tag": "forge:ingots/rimerite"
+      "tag": "forge:raw_materials/rimerite"
     },
     "F": {
       "item": "minecraft:furnace"
     }
   },
   "pattern": [
-    "PRP",
+    "RRR",
     "RFR",
-    "PRP"
+    "RRR"
   ],
   "result": {
     "item": "ohnomoremeteors:frostery"

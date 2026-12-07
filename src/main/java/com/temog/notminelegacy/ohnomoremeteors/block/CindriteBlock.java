@@ -10,7 +10,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
+import com.temog.notminelegacy.ohnomoremeteors.registry.ModSounds;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.tags.TagKey;
@@ -231,9 +231,9 @@ public class CindriteBlock extends Block {
         if (newHeat <= 0 && mayTurnToBlackstone && random.nextDouble() < Config.CINDRITE_COOL_TO_BLACKSTONE_CHANCE.get()) {
             // The last of the heat is gone and this one set into dark blackstone.
             level.setBlockAndUpdate(pos, Blocks.BLACKSTONE.defaultBlockState());
-            // Vanilla lava "fizz" (the lava-meets-water sound) as the last heat dies, with a small smoke wisp.
-            level.playSound(null, pos, SoundEvents.LAVA_EXTINGUISH, SoundSource.BLOCKS, 0.5F,
-                    2.6F + (random.nextFloat() - random.nextFloat()) * 0.8F);
+            // Dry contraction and residual steam as the last heat dies.
+            level.playSound(null, pos, ModSounds.CINDRITE_COOL.get(), SoundSource.BLOCKS, 0.5F,
+                    1.0F + (random.nextFloat() - random.nextFloat()) * 0.08F);
             // A big smoke plume rising off the top, and puffs rolling out around all sides, so the cool-out is obvious.
             double cx = pos.getX() + 0.5D, cy = pos.getY() + 0.5D, cz = pos.getZ() + 0.5D;
             level.sendParticles(ParticleTypes.LARGE_SMOKE, cx, pos.getY() + 1.05D, cz, 14, 0.3D, 0.2D, 0.3D, 0.02D);
@@ -291,8 +291,8 @@ public class CindriteBlock extends Block {
             return false;
         }
         level.setBlockAndUpdate(pos, Blocks.OBSIDIAN.defaultBlockState());
-        level.playSound(null, pos, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.5F,
-                2.6F + (level.getRandom().nextFloat() - level.getRandom().nextFloat()) * 0.8F);
+        level.playSound(null, pos, ModSounds.CINDRITE_QUENCH.get(), SoundSource.BLOCKS, 0.5F,
+                1.0F + (level.getRandom().nextFloat() - level.getRandom().nextFloat()) * 0.08F);
         if (level instanceof ServerLevel serverLevel) {
             serverLevel.sendParticles(ParticleTypes.LARGE_SMOKE,
                     pos.getX() + 0.5D, pos.getY() + 1.0D, pos.getZ() + 0.5D,
@@ -376,10 +376,10 @@ public class CindriteBlock extends Block {
         return Blocks.AIR.defaultBlockState();
     }
 
-    /** Placeholder hiss (vanilla fire extinguish) plus a puff of steam at {@code at}. */
+    /** A brief custom steam hiss plus a puff of steam at {@code at}. */
     private static void hissAndSteam(ServerLevel level, BlockPos at) {
-        level.playSound(null, at, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.5F,
-                2.6F + (level.getRandom().nextFloat() - level.getRandom().nextFloat()) * 0.8F);
+        level.playSound(null, at, ModSounds.CINDRITE_HISS.get(), SoundSource.BLOCKS, 0.5F,
+                1.0F + (level.getRandom().nextFloat() - level.getRandom().nextFloat()) * 0.08F);
         level.sendParticles(ParticleTypes.CLOUD,
                 at.getX() + 0.5D, at.getY() + 0.6D, at.getZ() + 0.5D,
                 4, 0.25D, 0.15D, 0.25D, 0.02D);

@@ -129,6 +129,22 @@ public final class MeteorArmorModels {
                 pair(root, "right_leg", "left_leg", "cuffs", 48, 8, false, f(-2, -5, -0.5F, 2, 5, 1), f(0, 0, -0.25F), f(-3.4F, 8, 1.6F, 90, 0, 86)); // boot cuff, outer (ice peaks)
                 pair(root, "right_leg", "left_leg", "cuffb", 38, 7, false, f(0, -2, -0.5F, 5, 2, 1), f(0, 0, -0.25F), f(1.85F, 8, 3.4F, 4, 180, 0)); // boot cuff, back (ice peaks)
             }
+            case VEYRITE -> {
+                // Art-r5: dedicated UVs, low ridge, compact shoulders, straight cuffs and forward-only toes.
+                root.addOrReplaceChild("right_leg", CubeListBuilder.create(), PartPose.offset(-1.9F, 12, 0));
+                root.addOrReplaceChild("left_leg", CubeListBuilder.create(), PartPose.offset(1.9F, 12, 0));
+                plate(root, "head", "crest", 48, 0, false, f(-0.5F, -0.7F, -4.8F, 1, 1, 6), f(0, 0, 0), f(0, -8.9F, 0, 0, 0, 0));
+                plate(root, "head", "ridge_tip", 56, 23, false, f(-0.5F, -10, -5, 1, 1, 2), f(0.12F, 0.12F, 0.12F), f(0, 0, 0, 0, 0, 0)); // zfix: no shared planes with crest/helmet top
+                pair(root, "head", "head", "cheek", 56, 7, false, f(0, 0, -0.5F, 1, 3, 1), f(0, 0, -0.25F), f(-5.2F, -3.5F, -4.9F, 0, 0, 0));
+                plate(root, "body", "core", 44, 8, false, f(-2, 1.67F, -3.8F, 4, 4, 1), f(0.15F, 0.1F, 0), f(0, 0, 0, 0, 0, 0)); // fix2: 0.15 off the leggings body front
+                pair(root, "right_arm", "left_arm", "pauldron", 32, 0, false, f(-3, -1.9F, -2, 4, 4, 4), f(1.5F, 0.9F, 1.5F), f(0, 0, 0, 0, 0, 0));
+                pair(root, "right_leg", "left_leg", "boot_shaft", 0, 16, false, f(-2.45F, 3.5F, -2, 4, 12, 4), f(0.25F, -2.5F, 0.9F), f(0, 0, 0, 0, 0, 0));
+                pair(root, "right_leg", "left_leg", "cufff", 48, 13, false, f(-3, 0, -0.5F, 6, 2, 1), f(-0.75F, 0, -0.25F), f(-0.45F, 5.2F, -3.25F, 0, 0, 0)); // zfix: 0.1 gap off boot shaft front
+                pair(root, "right_leg", "left_leg", "cuffb", 48, 13, false, f(-3, 0, -0.5F, 6, 2, 1), f(-0.75F, 0, -0.25F), f(-0.45F, 5.2F, 2.75F, 0, 180, 0));
+                pair(root, "right_leg", "left_leg", "cuffs", 48, 13, false, f(-3, 0, -0.5F, 6, 2, 1), f(0, 0, -0.25F), f(-2.85F, 5.2F, 0, 0, 90, 0));
+                pair(root, "right_leg", "left_leg", "cuffi", 48, 13, false, f(-3, 0, -0.5F, 6, 2, 1), f(0, 0, -0.25F), f(1.58F, 5.2F, 0, 0, -90, 0));
+                pair(root, "right_leg", "left_leg", "toe", 32, 10, false, f(-2.6F, 10.7F, -3.7F, 4, 2, 3), f(0.25F, 0.1F, 0.5F), f(0, 0, 0, 0, 0, 0)); // fix2: toe 2 px shorter; zfix: outer side 0.15 outside shaft, inner side 0.15 inside
+            }
         }
         return LayerDefinition.create(mesh, 64, 32);
     }
@@ -148,6 +164,18 @@ public final class MeteorArmorModels {
             case RIMERITE -> {
                 pair(root, "right_leg", "left_leg", "knee", 0, 0, false, f(0, 0, -0.5F, 3, 3, 1), f(0, 0, -0.25F), f(-1.9F, 2.4F, -2.9F, 0, 0, 0)); // knee ice plate pointing down
                 pair(root, "right_leg", "left_leg", "hem", 8, 0, false, f(0, 0, -0.5F, 4, 2, 1), f(0, 0, -0.25F), f(-2.9F, 3.6F, 1.6F, 0, 90, 0)); // hem icicles (outer side)
+            }
+            case VEYRITE -> {
+                // no extra cubes: knee spurs removed, knee band is painted flush on the leg
+                // fix2 z-fight: vanilla leggings have coplanar faces where body and legs overlap (seat) and where the two
+                // legs overlap (inner thighs). Veyrite's asymmetric veins make that flicker, so the sizes are staggered:
+                // body 0.65, right leg 0.4, left leg 0.5 -> every overlapping face pair is now >= 0.1 px apart.
+                root.addOrReplaceChild("body", CubeListBuilder.create().texOffs(16, 16)
+                        .addBox(-4.0F, 0.0F, -2.0F, 8, 12, 4, new CubeDeformation(0.65F)), PartPose.ZERO);
+                root.addOrReplaceChild("right_leg", CubeListBuilder.create().texOffs(0, 16)
+                        .addBox(-2.0F, 0.0F, -2.0F, 4, 12, 4, new CubeDeformation(0.4F)), PartPose.offset(-1.9F, 12.0F, 0.0F));
+                root.addOrReplaceChild("left_leg", CubeListBuilder.create().texOffs(0, 16).mirror()
+                        .addBox(-2.0F, 0.0F, -2.0F, 4, 12, 4, new CubeDeformation(0.5F)), PartPose.offset(1.9F, 12.0F, 0.0F));
             }
         }
         return LayerDefinition.create(mesh, 64, 32);

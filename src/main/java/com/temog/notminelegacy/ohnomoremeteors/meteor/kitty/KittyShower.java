@@ -34,6 +34,14 @@ public final class KittyShower {
     boolean finalWarned;
     /** Game time of the next sky-shift refresh sent to the players near the shower. */
     long nextSkyPing;
+    /** Game time the arrival wail is due (after the final-warning hiss), or -1 when none is pending. */
+    long arrivalSoundAt = -1L;
+    /** Game time the last scheduled arrival wail ends; the landing repeat never starts before it. */
+    long arrivalSoundEnd = Long.MIN_VALUE;
+    /** Game time the landing repeat of the arrival wail is due, or -1 when none is pending. */
+    long landingSoundAt = -1L;
+    /** The landing repeat has been scheduled (only the first landing of a shower repeats the wail). */
+    boolean landingSoundDone;
 
     /** Planned drops, sorted by due time, built once. */
     final ArrayDeque<KittyDrop> queue;

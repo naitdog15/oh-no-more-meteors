@@ -163,6 +163,7 @@ public final class KittyShowers {
         }
         f.resolved = true;
         owner.landed++;
+        scheduleLandingSound(owner);
         if (catPlaced) {
             owner.cats++;
         }
@@ -283,6 +284,14 @@ public final class KittyShowers {
 
     // ------------------------------------------------------------------------------------------------ the tick
 
+    /** The cat hiss at the final warning plays first; the arrival wail follows once it has faded (about 1.1 s). */
+    static final int ARRIVAL_AFTER_HISS_TICKS = 24;
+    /** Length of the arrival wail at its broadcast pitch: 1.8 s of audio played at pitch 0.9 = 2.0 s. */
+    static final int ARRIVAL_SOUND_TICKS = 40;
+    /** Silence kept between the final-warning wail and its landing repeat. */
+    static final int ARRIVAL_REPEAT_GAP_TICKS = 6;
+    static final float ARRIVAL_PITCH = 0.9F;
+
     private static void tickShower(ServerLevel level, KittyShower s) {
         if (!Config.KITTY_ENABLED.get()) {
             // Switching the config off ends a running shower.
@@ -310,6 +319,7 @@ public final class KittyShowers {
             }
             finalWarning(level, s, now);
         }
+        tickArrivalSounds(level, s, now);
         // Lasers: refreshed rarely, and every alive flight is re-bound to the new list.
         if (now >= s.nextLaserRefresh) {
             refreshLasers(level, s, now);
@@ -356,7 +366,7 @@ public final class KittyShowers {
         for (ServerPlayer player : playersNear(level, s)) {
             player.sendSystemMessage(early);
         }
-        broadcast(level, s, ModSounds.KOMIT_KITTY_WARNING.get(), 1.0F);
+        broadcast(level, s, ModSounds.KOMIT_KITTY_WARNING.get(), 1.0F, Config.KITTY_EARLY_WARNING_VOLUME.get().floatValue());
     }
 
     /** The FINAL warning: chat, the arrival sound with a cat hiss (the sky is at full strength now), and the first laser search. */
@@ -368,9 +378,39 @@ public final class KittyShowers {
             player.sendSystemMessage(warning);
             player.playNotifySound(SoundEvents.CAT_HISS, SoundSource.NEUTRAL, 1.0F, 0.8F);
         }
-        broadcast(level, s, ModSounds.KOMIT_KITTY_ARRIVAL.get(), 0.9F);
+        // The arrival wail waits for the hiss to fade so the two never sit on top of each other.
+        s.arrivalSoundAt = now + ARRIVAL_AFTER_HISS_TICKS;
+        s.arrivalSoundEnd = s.arrivalSoundAt + ARRIVAL_SOUND_TICKS;
         s.lasers = KittyLasers.gather(level, s.cx, s.cz, s.params.spreadRadius());
         s.nextLaserRefresh = now + Config.KITTY_LASER_REFRESH_TICKS.get();
+    }
+
+    /** Plays the pending arrival wail (final warning) and its landing repeat when they come due. */
+    private static void tickArrivalSounds(ServerLevel level, KittyShower s, long now) {
+        if (s.arrivalSoundAt >= 0L && now >= s.arrivalSoundAt) {
+            s.arrivalSoundAt = -1L;
+            broadcast(level, s, ModSounds.KOMIT_KITTY_ARRIVAL.get(), ARRIVAL_PITCH, Config.KITTY_BROADCAST_VOLUME.get().floatValue());
+        }
+        if (s.landingSoundAt >= 0L && now >= s.landingSoundAt) {
+            s.landingSoundAt = -1L;
+            s.arrivalSoundEnd = now + ARRIVAL_SOUND_TICKS;
+            broadcast(level, s, ModSounds.KOMIT_KITTY_ARRIVAL.get(), ARRIVAL_PITCH, Config.KITTY_BROADCAST_VOLUME.get().floatValue());
+        }
+    }
+
+    /**
+     * The first landing of a shower repeats the arrival wail once. It never overlaps the final-warning wail: when that
+     * one is still pending or playing, the repeat waits until it has ended (plus a short gap).
+     */
+    private static void scheduleLandingSound(KittyShower s) {
+        if (s.landingSoundDone) {
+            return;
+        }
+        s.landingSoundDone = true;
+        long now = s.level.getGameTime();
+        long free = s.arrivalSoundAt >= 0L ? s.arrivalSoundEnd + ARRIVAL_REPEAT_GAP_TICKS
+                : (s.arrivalSoundEnd == Long.MIN_VALUE ? now : s.arrivalSoundEnd + ARRIVAL_REPEAT_GAP_TICKS);
+        s.landingSoundAt = Math.max(now, free);
     }
 
     /**
@@ -378,11 +418,10 @@ public final class KittyShowers {
      * the listener toward the sky above the shower centre, so it is clearly heard at any distance and the subtitle
      * arrow points at the shower. Players inside the shower hear it from above.
      */
-    private static void broadcast(ServerLevel level, KittyShower s, SoundEvent sound, float pitch) {
+    private static void broadcast(ServerLevel level, KittyShower s, SoundEvent sound, float pitch, float volume) {
         if (!Config.KITTY_BROADCAST_SOUNDS.get()) {
             return;
         }
-        float volume = Config.KITTY_BROADCAST_VOLUME.get().floatValue();
         if (volume <= 0.0F) {
             return;
         }
@@ -481,19 +520,27 @@ public final class KittyShowers {
 
     // ------------------------------------------------------------------------------------------------ helpers
 
-    /** Players of the shower's level within the message radius (horizontal) of its centre. */
+    /**
+     * The warning recipients: players of the shower's level (so its dimension) whose chunk is within
+     * {@code warningChunkRadius} chunks (square, like view distance) of the shower centre's chunk. Both warnings, the
+     * landing wail, the chat messages and the sky shift all go to exactly these players.
+     */
     private static List<ServerPlayer> playersNear(ServerLevel level, KittyShower s) {
-        double radius = Config.KITTY_MESSAGE_RADIUS.get();
-        double r2 = radius * radius;
+        int radius = Config.KITTY_MESSAGE_RADIUS.get();
         List<ServerPlayer> out = new ArrayList<>();
         for (ServerPlayer player : level.players()) {
-            double dx = player.getX() - s.cx;
-            double dz = player.getZ() - s.cz;
-            if (dx * dx + dz * dz <= r2) {
+            if (withinChunkRadius(player.getX(), player.getZ(), s.cx, s.cz, radius)) {
                 out.add(player);
             }
         }
         return out;
+    }
+
+    /** True when the chunk of (x, z) is within {@code chunkRadius} chunks (square) of the chunk of (cx, cz). */
+    public static boolean withinChunkRadius(double x, double z, double cx, double cz, int chunkRadius) {
+        int dx = Math.abs((Mth.floor(x) >> 4) - (Mth.floor(cx) >> 4));
+        int dz = Math.abs((Mth.floor(z) >> 4) - (Mth.floor(cz) >> 4));
+        return Math.max(dx, dz) <= chunkRadius;
     }
 
     /** Logs a failure once per key, so a broken handler cannot spam the log every tick. */

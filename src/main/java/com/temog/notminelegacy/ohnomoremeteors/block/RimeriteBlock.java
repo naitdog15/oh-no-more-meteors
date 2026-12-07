@@ -10,7 +10,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
+import com.temog.notminelegacy.ohnomoremeteors.registry.ModSounds;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.FluidTags;
@@ -268,9 +268,9 @@ public class RimeriteBlock extends Block {
     private static void melt(ServerLevel level, BlockPos pos) {
         if (ThermalReader.isUltraWarm(level)) {
             level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
-            // Placeholder fizz (vanilla fire extinguish), as when water is poured out in the Nether.
-            level.playSound(null, pos, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.5F,
-                    2.6F + (level.getRandom().nextFloat() - level.getRandom().nextFloat()) * 0.8F);
+            // A short wet crack and evaporation fizz in ultra-warm dimensions.
+            level.playSound(null, pos, ModSounds.RIMERITE_MELT.get(), SoundSource.BLOCKS, 0.5F,
+                    1.0F + (level.getRandom().nextFloat() - level.getRandom().nextFloat()) * 0.08F);
             level.sendParticles(ParticleTypes.LARGE_SMOKE,
                     pos.getX() + 0.5D, pos.getY() + 0.5D, pos.getZ() + 0.5D,
                     6, 0.25D, 0.25D, 0.25D, 0.01D);

@@ -2,6 +2,8 @@ package com.temog.notminelegacy.ohnomoremeteors.meteor;
 
 import com.temog.notminelegacy.ohnomoremeteors.Config;
 import com.temog.notminelegacy.ohnomoremeteors.OhNoMoreMeteors;
+import com.temog.notminelegacy.ohnomoremeteors.magnet.MagnetMeteorField;
+import com.temog.notminelegacy.ohnomoremeteors.magnet.MagnetMeteorSteering;
 import com.temog.notminelegacy.ohnomoremeteors.temperature.ThermalReader;
 import me.emafire003.dev.ohmymeteors.entities.MeteorProjectileEntity;
 import net.minecraft.nbt.CompoundTag;
@@ -43,7 +45,7 @@ public final class MeteorEvents {
     }
 
     /** True for OMM's falling meteor (the entity type id is checked as well, so subclasses of other kinds are ignored). */
-    static boolean isOmmMeteor(Entity entity) {
+    public static boolean isOmmMeteor(Entity entity) {
         if (!(entity instanceof MeteorProjectileEntity)) {
             return false;
         }
@@ -164,6 +166,9 @@ public final class MeteorEvents {
             } else if (entity.getPersistentData().contains(ImpactFormula.SPEED_ROLL_KEY)) {
                 // A plain meteor with a random fall speed (impactFormula.randomizeMeteors).
                 applySpeed((MeteorProjectileEntity) entity, null);
+            } else if (variant == null) {
+                // A plain meteor at OMM's own speed: only a Push bounce's halving to put back after a reload.
+                MagnetMeteorSteering.reapplyBounceSlowdown((MeteorProjectileEntity) entity);
             }
         } catch (RuntimeException | LinkageError ex) {
             warnTickOnce(ex);
@@ -194,6 +199,8 @@ public final class MeteorEvents {
                 data.putDouble(BASE_ACCEL_KEY, base);
             }
             meteor.accelerationPower = Mth.clamp(base * VariantTuning.speedMult(variant) * ImpactFormula.speedRoll(meteor), 0.01D, 0.5D);
+            // a meteor saved mid Push bounce: the bounce's halving is lost with accelerationPower, so it is applied again
+            MagnetMeteorSteering.reapplyBounceSlowdown(meteor);
         } catch (RuntimeException | LinkageError ex) {
             warnTickOnce(ex);
         }
@@ -228,6 +235,7 @@ public final class MeteorEvents {
     @SubscribeEvent
     public static void onServerStopped(ServerStoppedEvent event) {
         MeteorTrail.clear();
+        MagnetMeteorField.clear();
     }
 
     @SubscribeEvent
@@ -237,6 +245,11 @@ public final class MeteorEvents {
         }
         try {
             MeteorTrail.tick(level);
+        } catch (RuntimeException | LinkageError ex) {
+            warnTickOnce(ex);
+        }
+        try {
+            MagnetMeteorField.tickSpawns(level);
         } catch (RuntimeException | LinkageError ex) {
             warnTickOnce(ex);
         }
