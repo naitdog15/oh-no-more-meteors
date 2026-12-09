@@ -214,7 +214,7 @@ public final class MeteorEvents {
         }
         data.putBoolean(SIZE_SCALED_KEY, true);
         int size = meteor.getSize();
-        int scaled = Mth.clamp((int) Math.round(size * VariantTuning.sizeMult(variant)), 1, 50);
+        int scaled = Mth.clamp((int) Math.round(size * VariantTuning.sizeMult(variant)), 1, 100);
         if (scaled != size) {
             meteor.setSize(scaled);
         }

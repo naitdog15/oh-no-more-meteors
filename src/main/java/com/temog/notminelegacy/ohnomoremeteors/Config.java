@@ -17,7 +17,7 @@ import net.minecraftforge.common.ForgeConfigSpec;
  *  - cindrite     : WP-BLOCKS (cindrite block behaviour)
  *  - rimerite     : WP-BLOCKS (rimerite block behaviour; the snow/freeze keys also used by WP-METEOR after-crater)
  *  - meteoricRock : WP-BUGS (Oh My, Meteors! meteoric rock water quench mixin), pass 2
- *  - ommFixes     : WP-BUGS (patches for Oh My, Meteors! 1.5.0 bugs), pass 2
+ *  - ommFixes     : WP-BUGS (patches for Oh My, Meteors! 1.5.0 - 1.6.2 bugs), pass 2
  *  - komitKitty   : meteor.kitty (the Komit Kitty shower)
  *  - imprint      : imprint.* (meteoric imprint on materials, its glint and tooltip, recipe carry-through), 2026-11-28
  *  - magnetism    : gear.MagnetismEnchantment + magnet.* (Meteoric gear Pull/Push and the Magnetism enchantment)
@@ -381,7 +381,7 @@ public final class Config {
         b.comment("How Cindrite (fire) meteors fall, hit and look. Multipliers on top of Oh My, Meteors! and the global crater / trail settings; 1.0 = unchanged.").push("cindrite");
         CINDRITE_V_TRAVEL_SPEED_MULT = b.comment("Fall speed multiplier (0.25 - 4.0). Multiplies how much speed the meteor gains every tick (OMM accelerationPower, normally 0.1).")
                 .defineInRange("travelSpeedMult", 1.5D, 0.25D, 4.0D);
-        CINDRITE_V_SIZE_MULT = b.comment("Size multiplier (0.25 - 4.0), applied once when the meteor becomes this variant. The result is rounded and kept within OMM's 1 - 50.")
+        CINDRITE_V_SIZE_MULT = b.comment("Size multiplier (0.25 - 4.0), applied once when the meteor becomes this variant. The result is rounded and kept within OMM's 1 - 100.")
                 .defineInRange("sizeMult", 1.0D, 0.25D, 4.0D);
         CINDRITE_V_BLAST_POWER_MULT = b.comment("Impact explosion power multiplier (0.0 - 4.0).")
                 .defineInRange("blastPowerMult", 1.25D, 0.0D, 4.0D);
@@ -404,7 +404,7 @@ public final class Config {
         b.comment("How Rimerite (ice) meteors fall, hit and look. Multipliers on top of Oh My, Meteors! and the global crater / trail settings; 1.0 = unchanged.").push("rimerite");
         RIMERITE_V_TRAVEL_SPEED_MULT = b.comment("Fall speed multiplier (0.25 - 4.0). Multiplies how much speed the meteor gains every tick (OMM accelerationPower, normally 0.1).")
                 .defineInRange("travelSpeedMult", 0.75D, 0.25D, 4.0D);
-        RIMERITE_V_SIZE_MULT = b.comment("Size multiplier (0.25 - 4.0), applied once when the meteor becomes this variant. The result is rounded and kept within OMM's 1 - 50.")
+        RIMERITE_V_SIZE_MULT = b.comment("Size multiplier (0.25 - 4.0), applied once when the meteor becomes this variant. The result is rounded and kept within OMM's 1 - 100.")
                 .defineInRange("sizeMult", 1.25D, 0.25D, 4.0D);
         RIMERITE_V_BLAST_POWER_MULT = b.comment("Impact explosion power multiplier (0.0 - 4.0).")
                 .defineInRange("blastPowerMult", 0.9D, 0.0D, 4.0D);
@@ -429,7 +429,7 @@ public final class Config {
         b.comment("How Veyrite (space) meteors fall, hit and look. Multipliers on top of Oh My, Meteors! and the global crater / trail settings; 1.0 = unchanged.").push("veyrite");
         VEYRITE_V_TRAVEL_SPEED_MULT = b.comment("Fall speed multiplier (0.25 - 4.0). Multiplies how much speed the meteor gains every tick (OMM accelerationPower, normally 0.1).")
                 .defineInRange("travelSpeedMult", 0.5D, 0.25D, 4.0D);
-        VEYRITE_V_SIZE_MULT = b.comment("Size multiplier (0.25 - 4.0), applied once when the meteor becomes this variant. The result is rounded and kept within OMM's 1 - 50.")
+        VEYRITE_V_SIZE_MULT = b.comment("Size multiplier (0.25 - 4.0), applied once when the meteor becomes this variant. The result is rounded and kept within OMM's 1 - 100.")
                 .defineInRange("sizeMult", 1.0D, 0.25D, 4.0D);
         VEYRITE_V_BLAST_POWER_MULT = b.comment("Impact explosion power multiplier (0.0 - 4.0).")
                 .defineInRange("blastPowerMult", 1.0D, 0.0D, 4.0D);
@@ -515,9 +515,9 @@ public final class Config {
         RANDOM_SPEED_MAX = b.comment("Highest random fall speed factor. If lower than randomSpeedMin the two are swapped.")
                 .defineInRange("randomSpeedMax", 1.5D, 0.2D, 3.0D);
         COMMAND_RANDOM_SIZE_MIN = b.comment("/ohnomoremeteors meteor without a size: smallest random size.")
-                .defineInRange("commandRandomSizeMin", 4, 1, 50);
+                .defineInRange("commandRandomSizeMin", 4, 1, 100);
         COMMAND_RANDOM_SIZE_MAX = b.comment("/ohnomoremeteors meteor without a size: largest random size.")
-                .defineInRange("commandRandomSizeMax", 16, 1, 50);
+                .defineInRange("commandRandomSizeMax", 16, 1, 100);
         CRATER_STYLE = b.comment("CORE: a compact meteorite lump in the crater, close to an Oh My, Meteors! meteor (default).",
                         "LINED: the old Falling Meteors style crater lined with ore (uses the [crater] fill settings; much more material).")
                 .defineEnum("craterStyle", CraterStyle.CORE);

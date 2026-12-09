@@ -77,7 +77,7 @@ public final class MeteorCommand {
         for (String kind : new String[]{"cindrite", "rimerite", "veyrite", "plain", "random"}) {
             meteor.then(Commands.literal(kind)
                     .executes(c -> run(c, kind, null, DEFAULT_HEIGHT, null))
-                    .then(Commands.argument("size", IntegerArgumentType.integer(1, 50))
+                    .then(Commands.argument("size", IntegerArgumentType.integer(1, 100))
                             .executes(c -> run(c, kind, IntegerArgumentType.getInteger(c, "size"), DEFAULT_HEIGHT, null))
                             .then(Commands.argument("height", IntegerArgumentType.integer(5, 320))
                                     .executes(c -> run(c, kind, IntegerArgumentType.getInteger(c, "size"),

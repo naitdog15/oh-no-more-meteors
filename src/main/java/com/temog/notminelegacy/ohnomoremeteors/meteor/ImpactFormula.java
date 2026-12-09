@@ -66,11 +66,11 @@ public final class ImpactFormula {
         return lo + random.nextDouble() * (hi - lo);
     }
 
-    /** A size changed by up to +-randomSizeSpread, clamped to OMM's 1 - 50. */
+    /** A size changed by up to +-randomSizeSpread, clamped to OMM's 1 - 100. */
     public static int jitterSize(int size, RandomSource random) {
         double spread = Config.RANDOM_SIZE_SPREAD.get();
         double factor = 1.0D + (random.nextDouble() * 2.0D - 1.0D) * spread;
-        return Mth.clamp((int) Math.round(size * factor), 1, 50);
+        return Mth.clamp((int) Math.round(size * factor), 1, 100);
     }
 
     /** OMM's base blast power before its multiplier: size + modifier + the sphere size adjustment. */
