@@ -100,6 +100,7 @@ public final class ContactHazards {
         if (contactLongEnough(COLD, living, level.getGameTime(), Config.RIMERITE_COLD_CONTACT_TICKS.get())) {
             int required = living.getTicksRequiredToFreeze();
             living.setTicksFrozen(Math.min(required + 2, living.getTicksFrozen() + 3));
+            FreezingLink.apply(living, 100);
         }
     }
 

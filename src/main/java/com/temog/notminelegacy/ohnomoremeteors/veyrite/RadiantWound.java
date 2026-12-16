@@ -17,6 +17,7 @@ import net.minecraft.world.entity.AreaEffectCloud;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.entity.player.AttackEntityEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
@@ -173,6 +174,7 @@ public final class RadiantWound {
             return; // sweep side target: only the main target gets a stack and a Mutagen roll (S6-06)
         }
         int stacks = addStack(target, attacker);
+        MinecraftForge.EVENT_BUS.post(new RadiantWoundStackEvent(attacker, target, stacks));
         if (target.level() instanceof ServerLevel level) {
             level.sendParticles(ModParticles.VEYRITE_SPARK.get(), target.getX(), target.getY(0.5D), target.getZ(),
                     2 * stacks, target.getBbWidth() * 0.3D, target.getBbHeight() * 0.25D, target.getBbWidth() * 0.3D, 0.02D);

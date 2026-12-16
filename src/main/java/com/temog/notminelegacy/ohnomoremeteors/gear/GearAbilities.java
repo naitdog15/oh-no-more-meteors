@@ -36,7 +36,8 @@ import net.minecraftforge.registries.RegistryObject;
  *  - sword and axe hits chill the target (Slowness I, 2 s), put out a burning target, and deal +3 damage to
  *    fire-immune mobs (blazes, magma cubes, striders...).
  *  - full armour set: melee attackers are chilled (Slowness I, 2 s). Each piece also protects from freezing in
- *    powder snow (item tag minecraft:freeze_immune_wearables).
+ *    powder snow (item tag minecraft:freeze_immune_wearables). The full set also refuses FREEZE damage (Create Nuclear's
+ *    liquid nitrogen ignores the wearables tag).
  * Cindrite ("heat", config cindriteAbilities):
  *  - sword and axe hits set the target on fire (3 s / 2 s).
  *  - full armour set: immune to fire, burning, lava and magma-floor damage; fire goes out once the wearer leaves
@@ -89,6 +90,11 @@ public final class GearAbilities {
             return;
         }
         if (Config.CINDRITE_ABILITIES.get() && isHeatDamage(event.getSource()) && fullSet(victim, ModArmorMaterials.CINDRITE)) {
+            event.setCanceled(true);
+        }
+        // Create Nuclear's liquid nitrogen sets the freeze counter directly (ignoring freeze_immune_wearables), so the
+        // vanilla FREEZE damage still lands; the full Rimerite set refuses it. Slowness on hit is unchanged.
+        if (Config.RIMERITE_ABILITIES.get() && event.getSource().is(DamageTypes.FREEZE) && fullSet(victim, ModArmorMaterials.RIMERITE)) {
             event.setCanceled(true);
         }
     }

@@ -262,6 +262,7 @@ public final class MeteorImpact {
                 if (freezeTicks > 0 && living.canFreeze()) {
                     int target = Math.min(living.getTicksRequiredToFreeze() + freezeTicks, living.getTicksFrozen() + freezeTicks);
                     living.setTicksFrozen(Math.max(living.getTicksFrozen(), target));
+                    com.temog.notminelegacy.ohnomoremeteors.block.FreezingLink.apply(living, freezeTicks);
                 }
             }
         } catch (RuntimeException | LinkageError ex) {

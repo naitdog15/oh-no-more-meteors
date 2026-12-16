@@ -17,6 +17,10 @@
     "ohnomoremeteors:polished_tektite_wall",
     "ohnomoremeteors:tektite_brick_stairs",
     "ohnomoremeteors:tektite_brick_slab",
-    "ohnomoremeteors:tektite_brick_wall"
+    "ohnomoremeteors:tektite_brick_wall",
+    "ohnomoremeteors:veyrite_block",
+    "ohnomoremeteors:rimerite_block",
+    "ohnomoremeteors:cindrite_block",
+    "ohnomoremeteors:meteoric_alloy_block"
   ]
 }

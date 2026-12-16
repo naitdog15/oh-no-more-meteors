@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "ohnomoremeteors:rimerite_ingot",
+    "ohnomoremeteors:cindrite_ingot",
+    {
+      "id": "createnuclear:nitrate",
+      "required": false
+    }
+  ]
+}

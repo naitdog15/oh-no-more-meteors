@@ -48,6 +48,14 @@ public final class ModItems {
             () -> new BlockItem(ModBlocks.VEYRITE.get(), new Item.Properties()));
     public static final RegistryObject<Item> RAW_VEYRITE_BLOCK = ITEMS.register("raw_veyrite_block",
             () -> new BlockItem(ModBlocks.RAW_VEYRITE_BLOCK.get(), new Item.Properties()));
+    public static final RegistryObject<Item> VEYRITE_BLOCK = ITEMS.register("veyrite_block",
+            () -> new BlockItem(ModBlocks.VEYRITE_BLOCK.get(), new Item.Properties()));
+    public static final RegistryObject<Item> RIMERITE_BLOCK = ITEMS.register("rimerite_block",
+            () -> new BlockItem(ModBlocks.RIMERITE_BLOCK.get(), new Item.Properties()));
+    public static final RegistryObject<Item> CINDRITE_BLOCK = ITEMS.register("cindrite_block",
+            () -> new BlockItem(ModBlocks.CINDRITE_BLOCK.get(), new Item.Properties().fireResistant()));
+    public static final RegistryObject<Item> METEORIC_ALLOY_BLOCK = ITEMS.register("meteoric_alloy_block",
+            () -> new BlockItem(ModBlocks.METEORIC_ALLOY_BLOCK.get(), new Item.Properties()));
 
     public static final RegistryObject<Item> METEORIC_MAGNET = ITEMS.register("meteoric_magnet",
             () -> new BlockItem(ModBlocks.METEORIC_MAGNET.get(), new Item.Properties()));

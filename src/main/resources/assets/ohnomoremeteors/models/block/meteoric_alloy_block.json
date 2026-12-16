@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "ohnomoremeteors:block/meteoric_alloy_block"
+  }
+}

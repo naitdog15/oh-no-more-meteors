@@ -274,6 +274,10 @@
     {
       "id": "#forge:storage_blocks/tungsten",
       "required": false
+    },
+    {
+      "id": "enlightened_end:irradium_bar",
+      "required": false
     }
   ]
 }

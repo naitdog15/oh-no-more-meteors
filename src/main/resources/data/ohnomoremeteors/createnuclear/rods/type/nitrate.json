@@ -1,0 +1,8 @@
+{
+  "type": "COOLER",
+  "item": "createnuclear:nitrate",
+  "baseRodHeat": -36,
+  "proximityRodHeat": -0.27,
+  "rodTimer": 7200,
+  "ratio": 1
+}

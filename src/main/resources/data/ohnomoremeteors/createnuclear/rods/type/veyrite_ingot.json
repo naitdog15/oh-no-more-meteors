@@ -1,0 +1,8 @@
+{
+  "type": "FUEL",
+  "item": "ohnomoremeteors:veyrite_ingot",
+  "baseRodHeat": 96,
+  "proximityRodHeat": 56.0,
+  "rodTimer": 900,
+  "ratio": 3
+}

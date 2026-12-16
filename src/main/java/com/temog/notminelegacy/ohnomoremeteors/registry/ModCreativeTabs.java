@@ -31,6 +31,10 @@ public final class ModCreativeTabs {
                         output.accept(ModItems.RIME_WORN_STONE.get());
                         output.accept(ModItems.RAW_VEYRITE.get());
                         output.accept(ModItems.RAW_VEYRITE_BLOCK.get());
+                        output.accept(ModItems.VEYRITE_BLOCK.get());
+                        output.accept(ModItems.RIMERITE_BLOCK.get());
+                        output.accept(ModItems.CINDRITE_BLOCK.get());
+                        output.accept(ModItems.METEORIC_ALLOY_BLOCK.get());
                         output.accept(ModItems.VEYRITE.get());
                         output.accept(ModItems.TEKTITE.get());
                         output.accept(ModItems.TEKTITE_STAIRS.get());

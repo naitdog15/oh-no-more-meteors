@@ -29,6 +29,7 @@ import java.util.UUID;
  *  - Hopping and riding do not avoid it: a rider counts as standing where their vehicle is, and a jump keeps counting
  *    while a charged block is just below. Stepping off for longer than {@link #GRACE_TICKS} (25 ticks) resets the count.
  *
+ * When another mod has announced it applies the exposure itself (see {@link VeyriteExposureImc}), no Poison is applied here.
  * Applies to every survival or adventure player on the server side; sneaking does not protect.
  */
 @Mod.EventBusSubscriber(modid = OhNoMoreMeteors.MODID, bus = Mod.EventBusSubscriber.Bus.FORGE)
@@ -58,7 +59,7 @@ public final class VeyritePoison {
         if (event.phase != TickEvent.Phase.END || !(event.player instanceof ServerPlayer player)) {
             return;
         }
-        if (!Config.VEYRITE_POISON_ENABLED.get() || player.isSpectator() || player.isCreative()) {
+        if (VeyriteExposureImc.isExternal() || !Config.VEYRITE_POISON_ENABLED.get() || player.isSpectator() || player.isCreative()) {
             EXPOSURE.remove(player.getUUID());
             return;
         }

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "ohnomoremeteors:rimerite_block"
+    }
+  ],
+  "result": {
+    "item": "ohnomoremeteors:rimerite_ingot",
+    "count": 9
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "ohnomoremeteors:meteoric_alloy_block"
+    }
+  ],
+  "result": {
+    "item": "ohmymeteors:meteoric_alloy",
+    "count": 9
+  }
+}

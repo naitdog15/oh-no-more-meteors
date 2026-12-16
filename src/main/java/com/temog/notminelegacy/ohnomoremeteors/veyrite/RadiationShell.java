@@ -10,6 +10,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingEquipmentChangeEvent;
@@ -122,6 +123,10 @@ public final class RadiationShell {
         double multiplier = pieces == 4 ? Config.RADIATION_SHELL_FULL_SET_MULTIPLIER.get() : 1.0D;
         double chance = Math.min(1.0D, Config.RADIATION_SHELL_CHANCE_PER_WEIGHT.get() * strength * multiplier);
         if (wearer.getRandom().nextDouble() >= chance) {
+            return;
+        }
+        // Other mods (Building Bridges' Create Nuclear weave) may replace the Poison with their own effect.
+        if (MinecraftForge.EVENT_BUS.post(new RadiationShellProcEvent(attacker, wearer, strength))) {
             return;
         }
         int amplifier = strength >= STRONG_POISON_STRENGTH ? 1 : 0;

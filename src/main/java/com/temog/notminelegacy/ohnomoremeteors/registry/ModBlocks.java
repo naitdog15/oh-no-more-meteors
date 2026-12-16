@@ -17,7 +17,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
 /**
- * Block registry. Ids: cindrite, rimerite, veyrite, raw_cindrite_block, raw_rimerite_block, raw_veyrite_block, plus the Tektite set
+ * Block registry. Ids: cindrite, rimerite, veyrite, raw_cindrite_block, raw_rimerite_block, raw_veyrite_block, the ingot storage blocks (veyrite_block, rimerite_block, cindrite_block, meteoric_alloy_block), plus the Tektite set
  * (tektite, polished_tektite, tektite_bricks with stairs/slab/wall, cracked_tektite_bricks, chiseled_tektite).
  *
  * Properties follow DECISIONS.md and CONTRACT.md. All four blocks are stone-like (bass drum note block
@@ -99,6 +99,42 @@ public final class ModBlocks {
                     .strength(5.0F, 6.0F)
                     .requiresCorrectToolForDrops()
                     .sound(ModSounds.RIMERITE_TYPE)));
+
+    /** Storage block for 9 Veyrite ingots. Pickaxe, iron tier (tags). */
+    public static final RegistryObject<Block> VEYRITE_BLOCK = BLOCKS.register("veyrite_block", () ->
+            new Block(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_PURPLE)
+                    .instrument(NoteBlockInstrument.BASEDRUM)
+                    .strength(5.0F, 6.0F)
+                    .requiresCorrectToolForDrops()
+                    .sound(ModSounds.VEYRITE_TYPE)));
+
+    /** Storage block for 9 Rimerite ingots. Pickaxe, iron tier (tags). */
+    public static final RegistryObject<Block> RIMERITE_BLOCK = BLOCKS.register("rimerite_block", () ->
+            new Block(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_LIGHT_BLUE)
+                    .instrument(NoteBlockInstrument.BASEDRUM)
+                    .strength(5.0F, 6.0F)
+                    .requiresCorrectToolForDrops()
+                    .sound(ModSounds.RIMERITE_TYPE)));
+
+    /** Storage block for 9 Cindrite ingots. Pickaxe, iron tier (tags). */
+    public static final RegistryObject<Block> CINDRITE_BLOCK = BLOCKS.register("cindrite_block", () ->
+            new Block(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_ORANGE)
+                    .instrument(NoteBlockInstrument.BASEDRUM)
+                    .strength(5.0F, 6.0F)
+                    .requiresCorrectToolForDrops()
+                    .sound(ModSounds.CINDRITE_TYPE)));
+
+    /** Storage block for 9 Meteoric Alloy ingots. Pickaxe, iron tier (tags). */
+    public static final RegistryObject<Block> METEORIC_ALLOY_BLOCK = BLOCKS.register("meteoric_alloy_block", () ->
+            new Block(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_GRAY)
+                    .instrument(NoteBlockInstrument.BASEDRUM)
+                    .strength(5.0F, 6.0F)
+                    .requiresCorrectToolForDrops()
+                    .sound(SoundType.METAL)));
 
     // ---- Tektite (Veyrite crater rock): dark bottle-green fused glass, stone-like; pickaxe, iron tier ----
 

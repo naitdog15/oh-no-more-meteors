@@ -1,0 +1,8 @@
+{
+  "type": "COOLER",
+  "item": "ohnomoremeteors:cindrite_ingot",
+  "baseRodHeat": 8,
+  "proximityRodHeat": 0.75,
+  "rodTimer": 3000,
+  "ratio": 0
+}

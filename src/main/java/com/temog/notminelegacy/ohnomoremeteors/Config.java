@@ -41,6 +41,7 @@ public final class Config {
 
     // ---- gear abilities ----
     public static final ForgeConfigSpec.BooleanValue RIMERITE_ABILITIES;
+    public static final ForgeConfigSpec.BooleanValue RADIATION_GEAR_RESISTANCE;
     public static final ForgeConfigSpec.DoubleValue RIMERITE_SNOWBALL_CHANCE;
     public static final ForgeConfigSpec.BooleanValue CINDRITE_ABILITIES;
     public static final ForgeConfigSpec.DoubleValue CINDRITE_ORE_SMELT_CHANCE;
@@ -656,6 +657,11 @@ public final class Config {
         b.pop();
 
         b.comment("Abilities of the meteor gear. Meteoric gear's magnetism (Pull / Push) is set in the [magnetism] section.").push("gear");
+        RADIATION_GEAR_RESISTANCE = b.comment("Rimerite, Meteoric and Cindrite armour adjust the Create Nuclear radiation resistance attribute (createnuclear:generic.irradiated_resistance):",
+                        "Rimerite +0.02/+0.05/+0.04/+0.01 (full set +0.12), Meteoric +0.04/+0.07/+0.06/+0.03 (full +0.20), Cindrite -0.04 per piece (full -0.16), as helmet/chestplate/leggings/boots.",
+                        "Nothing happens without Create Nuclear. Veyrite armour has no modifier.",
+                        "Changing this applies to armour when it is next put on; worn armour keeps its old value until re-equipped or the world is reloaded.")
+                .define("radiationGearResistance", true);
         RIMERITE_ABILITIES = b.comment("Rimerite 'cool' abilities: pickaxe turns magma blocks into obsidian (not with Silk Touch) and keeps ice, shovel finds snowballs in sand and an extra one in snow layers,",
                         "hoe finds snowballs in leaves and grass, sword/axe chill targets and hit fire mobs harder, full armour chills melee attackers.",
                         "No snowball or magma bonus with Silk Touch.")
