@@ -218,6 +218,10 @@ tasks.named('jar', Jar).configure {
     exclude 'data/ohnomoremeteors/structures/platform.nbt'
 }
 
+// Any task that builds the jar also reobfuscates it: a bare `gradlew jar` used to leave a dev-named jar (Mojang names)
+// in build/libs that crashes in a real instance (NoSuchFieldError / unlocated @Shadow fields).
+tasks.named('jar').configure { finalizedBy 'reobfJar' }
+
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
     // ResourceLocation(String, String) is deprecated-for-removal in 1.20.1 official mappings but the

@@ -18,9 +18,9 @@ import net.minecraft.world.item.enchantment.EnchantmentCategory;
  */
 public class MagnetismEnchantment extends Enchantment {
 
-    /** Tiered items (swords, axes, pickaxes, shovels, hoes, modded tiered tools) and armour. */
+    /** Tiered items (swords, axes, pickaxes, shovels, hoes, modded tiered tools), armour and Tinkers tools (by item tag). */
     public static final EnchantmentCategory MAGNETISM_CATEGORY = EnchantmentCategory.create("OHNOMOREMETEORS_MAGNETISM",
-            item -> item instanceof TieredItem || item instanceof ArmorItem);
+            item -> item instanceof TieredItem || item instanceof ArmorItem || TinkersGear.isGear(item));
 
     public MagnetismEnchantment() {
         super(Rarity.VERY_RARE, MAGNETISM_CATEGORY, EquipmentSlot.values());

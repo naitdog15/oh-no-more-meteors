@@ -1,6 +1,7 @@
 package com.temog.notminelegacy.ohnomoremeteors.magnet;
 
 import com.temog.notminelegacy.ohnomoremeteors.Config;
+import com.temog.notminelegacy.ohnomoremeteors.gear.TinkersGear;
 import com.temog.notminelegacy.ohnomoremeteors.registry.ModArmorMaterials;
 import com.temog.notminelegacy.ohnomoremeteors.registry.ModEnchantments;
 import com.temog.notminelegacy.ohnomoremeteors.registry.ModTiers;
@@ -35,6 +36,11 @@ public final class MagnetSource {
     private MagnetSource() {
     }
 
+    /** Tiered items, armour and Tinkers tools: the gear Magnetism can sit on. */
+    private static boolean isGearItem(ItemStack stack) {
+        return stack.getItem() instanceof TieredItem || stack.getItem() instanceof ArmorItem || TinkersGear.isGear(stack);
+    }
+
     /** A Meteoric tool, weapon or armour piece (built-in magnetism). */
     public static boolean isMeteoric(ItemStack stack) {
         if (stack.getItem() instanceof TieredItem tiered) {
@@ -45,7 +51,7 @@ public final class MagnetSource {
 
     /** Magnetism level on a tiered item or armour piece (0 for anything else, books included). */
     public static int enchantLevel(ItemStack stack) {
-        if (stack.isEmpty() || !(stack.getItem() instanceof TieredItem || stack.getItem() instanceof ArmorItem)) {
+        if (stack.isEmpty() || !isGearItem(stack)) {
             return 0;
         }
         if (!stack.isEnchanted()) {
@@ -56,7 +62,7 @@ public final class MagnetSource {
 
     /** True when the stack can be switched and has a magnet effect. */
     public static boolean capable(ItemStack stack) {
-        if (stack.isEmpty() || !(stack.getItem() instanceof TieredItem || stack.getItem() instanceof ArmorItem)) {
+        if (stack.isEmpty() || !isGearItem(stack)) {
             return false;
         }
         return isMeteoric(stack) || enchantLevel(stack) > 0;
@@ -68,18 +74,21 @@ public final class MagnetSource {
      * Items with a use action (getUseDuration > 0) are left alone too.
      */
     public static boolean switchableInHand(ItemStack stack) {
-        return stack.getItem() instanceof TieredItem && stack.getUseDuration() == 0 && capable(stack);
+        // Tinkers tools always have a use duration (blocking, charging), so for them sneak + right-click is the only gate.
+        boolean tool = stack.getItem() instanceof TieredItem && stack.getUseDuration() == 0 || TinkersGear.isGear(stack);
+        return tool && capable(stack);
     }
 
     /** Pickaxe, axe, shovel, hoe (and modded diggers): moves metal item entities while held. */
     public static boolean isTool(ItemStack stack) {
-        return stack.getItem() instanceof DiggerItem;
+        return stack.getItem() instanceof DiggerItem || TinkersGear.isTool(stack);
     }
 
     /** Sword, axe or any other tiered item that is not a digger: moves metal-clad targets on a melee hit. */
     public static boolean isWeapon(ItemStack stack) {
         return stack.getItem() instanceof SwordItem || stack.getItem() instanceof AxeItem
-                || (stack.getItem() instanceof TieredItem && !(stack.getItem() instanceof DiggerItem));
+                || (stack.getItem() instanceof TieredItem && !(stack.getItem() instanceof DiggerItem))
+                || TinkersGear.isWeapon(stack);
     }
 
     /** Magnet strength of one capable stack (see the class comment). */
