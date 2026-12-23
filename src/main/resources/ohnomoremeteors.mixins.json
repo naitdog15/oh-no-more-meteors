@@ -16,6 +16,7 @@
     "omm.MeteoricRockSoundMixin",
     "omm.MeteorThinTerrainMixin",
     "omm.MeteorOffsetVoidGuardMixin",
+    "omm.MeteorStructureDepthMixin",
     "omm.MeteorMagnetSteerMixin",
     "omm.MeteorFallParticlesMixin",
     "omm.BasicLaserIgnoresKittyMixin",

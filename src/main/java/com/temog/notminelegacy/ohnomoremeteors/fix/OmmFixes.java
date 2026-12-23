@@ -78,6 +78,9 @@ public final class OmmFixes {
             if (Config.FIX_THIN_TERRAIN.get()) {
                 active.add("fixThinTerrain");
             }
+            if (Config.FIX_STRUCTURE_DEPTH.get()) {
+                active.add("fixStructureDepth");
+            }
             if (Config.METEORIC_ROCK_WATER_QUENCH.get()) {
                 active.add("meteoricRockWaterQuench");
             }

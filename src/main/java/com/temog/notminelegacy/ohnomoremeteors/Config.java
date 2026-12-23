@@ -281,6 +281,10 @@ public final class Config {
     public static final ForgeConfigSpec.BooleanValue FIX_ENTITY_HIT_CLAIM_CHECK;
     public static final ForgeConfigSpec.BooleanValue FIX_STALE_STRUCTURE_LIST;
     public static final ForgeConfigSpec.BooleanValue FIX_THIN_TERRAIN;
+    public static final ForgeConfigSpec.BooleanValue FIX_STRUCTURE_DEPTH;
+    public static final ForgeConfigSpec.BooleanValue FIX_EXPOSE_CLUSTER;
+    public static final ForgeConfigSpec.BooleanValue EXPOSE_LOG;
+    public static final ForgeConfigSpec.IntValue STRUCTURE_MAX_DEPTH;
 
     // ---- fluid landings (2026-11-21) ----
     public static final ForgeConfigSpec.BooleanValue FL_ENABLED;
@@ -946,6 +950,18 @@ public final class Config {
         FIX_THIN_TERRAIN = b.comment("A meteor that passes through ground thinner than its dig-in depth (superflat, End islands, thin cave roofs) explodes at its first contact point instead of falling into the void.",
                         "Also removes a meteor that never hit anything once it is 64 blocks below the world.")
                 .define("fixThinTerrain", true);
+        FIX_STRUCTURE_DEPTH = b.comment("Oh My, Meteors! blasts its crater first and then builds its structure on the crater FLOOR, so a big meteor leaves a deep hole with the structure at the bottom.",
+                        "On: the blast is capped to a shallow bowl like this add-on's own meteors (structureMaxDepth deep at most), so the structure sits on or at the original surface.",
+                        "Off: vanilla Oh My, Meteors! (deep crater). Applies to plain meteors, showers and scatter meteors; this add-on's own variants and Building Bridges' Sky Stone meteors are not changed.")
+                .define("fixStructureDepth", true);
+        FIX_EXPOSE_CLUSTER = b.comment("After Oh My, Meteors! has built its structure (the meteor cluster), digs a crater bowl down to the top of the cluster so it sits exposed in a visible crater.",
+                        "OMM's blast alone leaves patchy holes and, with fixStructureDepth, a shallow floor, so the cluster could end up buried with no crater above it. Only blocks that are not protected by a claim,",
+                        "not bedrock-hard and not fluids are removed, and the cluster itself is never touched. When no cluster is found a plain crater is carved at the impact instead. Applies to the same meteors as fixStructureDepth.")
+                .define("exposeCluster", true);
+        EXPOSE_LOG = b.comment("exposeCluster: write one INFO line per Oh My, Meteors! impact (size, position, ground, cluster found or not and its top, bowl size, blocks carved) so a wrong-looking crater can be explained from the server log.")
+                .define("exposeLog", true);
+        STRUCTURE_MAX_DEPTH = b.comment("fixStructureDepth: deepest the crater bowl may be at its centre, in blocks below the original ground (2 and up; the bowl is also at most a quarter of the meteor size, rounded up).")
+                .defineInRange("structureMaxDepth", 4, 2, 12);
         b.pop();
 
         b.comment("Komit Kitty showers: a very rare swarm of small, fast Veyrite-looking meteors that tunnel in and leave kitty capsules. Meteor lasers can shoot them down.")

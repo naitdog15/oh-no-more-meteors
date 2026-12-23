@@ -963,6 +963,8 @@ public final class MagnetBlockTest {
         GameTestSupport.TestPlayer p = watcher(h, "mbM20");
         MeteoricMagnetBlockEntity be = charge(h);
         Vec3 centre = h.absoluteVec(CENTRE);
+        clearFlightColumn(h, centre.add(30.0D, 0.0D, 0.0D), 80);
+        clearFlightColumn(h, centre, 80, 9); // the landing area over the magnet: leftover rock raises the heightmap and the meteor is never claimed
         MeteorProjectileEntity meteor = MeteorCommand.spawn(h.getLevel(), centre.add(30.0D, 0.0D, 0.0D), 3, 80, null, true);
         h.assertTrue(meteor != null, "no meteor spawned");
         finishAt(h, 12, p, () -> {
@@ -984,6 +986,7 @@ public final class MagnetBlockTest {
         GameTestSupport.TestPlayer p = watcher(h, "mbM21");
         MeteoricMagnetBlockEntity be = charge(h);
         Vec3 centre = h.absoluteVec(CENTRE);
+        clearFlightColumn(h, centre, 60, 9);
         MeteorProjectileEntity meteor = MeteorCommand.spawn(h.getLevel(), centre, 3, 60, null, true);
         h.assertTrue(meteor != null, "no meteor spawned");
         boolean[] cleaned = {false};
@@ -1028,6 +1031,8 @@ public final class MagnetBlockTest {
         MeteoricMagnetBlockEntity be = charge(h);
         Vec3 centre = h.absoluteVec(CENTRE);
         double radius = Config.MAGNET_BLOCK_PUSH_METEOR_RADIUS.get();
+        clearFlightColumn(h, centre.add(30.0D, 0.0D, 0.0D), 100);
+        clearFlightColumn(h, centre, 100, 9);
         MeteorProjectileEntity meteor = MeteorCommand.spawn(h.getLevel(), centre.add(30.0D, 0.0D, 0.0D), 3, 100, null, true);
         h.assertTrue(meteor != null, "no meteor spawned");
         Vec3[] last = {meteor.position()};
@@ -1196,9 +1201,55 @@ public final class MagnetBlockTest {
 
     /** Runs {@code check} at the tick, logs the player out either way, then succeeds. */
     /** Failure detail for the meteor tests: where the meteor is, how long it lived, its stored choice and the field. */
+    /**
+     * Clears the flight column of a meteor (5 x 5 blocks from the target up to {@code height + 3}). The plots of different
+     * batches share their coordinates, and an earlier test's meteor impact can leave rock in the air 60-80 blocks above
+     * the plot; a meteor spawned inside it explodes on its first tick (diagnosed 2026-12-19: meteoric rock / blackstone
+     * at the spawn point, exploded=true, ticks 1).
+     */
+    private static void clearFlightColumn(GameTestHelper h, Vec3 target, int height) {
+        clearFlightColumn(h, target, height, 2);
+    }
+
+    /** Same with a chosen horizontal radius: the magnet's aim point is spread by pull accuracy, so the heightmap around the magnet matters too. */
+    private static void clearFlightColumn(GameTestHelper h, Vec3 target, int height, int radius) {
+        ServerLevel level = h.getLevel();
+        BlockPos base = BlockPos.containing(target);
+        for (int dy = 1; dy <= height + 3; dy++) {
+            for (int dx = -radius; dx <= radius; dx++) {
+                for (int dz = -radius; dz <= radius; dz++) {
+                    BlockPos p = base.offset(dx, dy, dz);
+                    if (!level.isOutsideBuildHeight(p) && !level.getBlockState(p).isAir()) {
+                        level.setBlock(p, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2);
+                    }
+                }
+            }
+        }
+    }
+
+    /** exploded / explosionPos / travelledBlocks of an OMM meteor, read reflectively (they are protected). */
+    private static String ommFields(MeteorProjectileEntity m) {
+        StringBuilder sb = new StringBuilder();
+        for (String f : new String[]{"exploded", "explosionPos", "travelledBlocks", "travelledBlocksAfterHit", "collisionPos"}) {
+            try {
+                java.lang.reflect.Field fld = MeteorProjectileEntity.class.getDeclaredField(f);
+                fld.setAccessible(true);
+                sb.append(f).append('=').append(fld.get(m)).append(' ');
+            } catch (ReflectiveOperationException | RuntimeException ex) {
+                sb.append(f).append("=?").append(' ');
+            }
+        }
+        return sb.toString();
+    }
+
     private static String meteorState(GameTestHelper h, MeteorProjectileEntity m) {
         BlockPos mag = h.absolutePos(MAG);
         return " [removed " + m.isRemoved() + " (" + m.getRemovalReason() + "), ticks " + m.tickCount + ", at " + m.position()
+                + ", owner " + m.getOwner() + ", chunkAtMeteor " + h.getLevel().hasChunkAt(m.blockPosition())
+                + ", omm " + ommFields(m)
+                + ", groundLevel " + m.groundLevel + " heightmapAtMeteor " + h.getLevel().getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, m.blockPosition().getX(), m.blockPosition().getZ())
+                + ", blocksAtMeteor " + h.getLevel().getBlockState(m.blockPosition()) + " / above " + h.getLevel().getBlockState(m.blockPosition().above())
+                + " / below " + h.getLevel().getBlockState(m.blockPosition().below()) + " / minY " + h.getLevel().getMinBuildHeight()
                 + ", magnet " + mag + ", nbt " + m.getPersistentData() + ", field "
                 + MagnetMeteorField.get(h.getLevel(), mag, h.getLevel().getGameTime()) + "]";
     }
